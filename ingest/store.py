@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.models import LegalSource, Provision
 from app.rag.embeddings import get_embedder
-from ingest.parser import ParsedCorpus, SourceMeta
+from ingest.parser import ParsedCorpus, ProvisionDraft, SourceMeta
 
 
 def upsert_source(session: Session, meta: SourceMeta) -> LegalSource:
@@ -41,13 +41,42 @@ def upsert_source(session: Session, meta: SourceMeta) -> LegalSource:
     return source
 
 
+
+def _is_child_provision(item: ProvisionDraft) -> bool:
+    return any(
+        getattr(item, attr, None)
+        for attr in ("paragrafo", "inciso", "alinea", "item")
+    )
+
+
+def _embedding_texts(provisions: list[ProvisionDraft]) -> list[str]:
+    """Attach caput/inciso context so short fragments still carry the article meaning."""
+    caputs: dict[str, str] = {}
+    children: dict[str, list[str]] = {}
+    for item in provisions:
+        artigo = getattr(item, "artigo", None) or ""
+        if _is_child_provision(item):
+            children.setdefault(artigo, []).append(item.body)
+        else:
+            caputs[artigo] = item.body
+    texts: list[str] = []
+    for item in provisions:
+        artigo = getattr(item, "artigo", None) or ""
+        parts = [item.citation_path, item.heading or ""]
+        if _is_child_provision(item) and artigo in caputs:
+            parts.append(caputs[artigo])
+        parts.append(item.body)
+        if not _is_child_provision(item):
+            parts.extend(children.get(artigo, [])[:8])
+        texts.append(" ".join(part for part in parts if part).strip())
+    return texts
+
+
 def persist_corpus(session: Session, parsed: ParsedCorpus) -> int:
     settings = get_settings()
     source = upsert_source(session, parsed.source)
     embedder = get_embedder(settings) if settings.embeddings_enabled else None
-    texts = [
-        f"{item.citation_path} {item.heading or ''} {item.body}" for item in parsed.provisions
-    ]
+    texts = _embedding_texts(parsed.provisions)
     vectors: list[list[float] | None]
     if embedder is not None and texts:
         vectors = embedder.embed(texts)  # type: ignore[assignment]

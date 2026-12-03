@@ -69,41 +69,43 @@ class PostgresStore:
             LIMIT :limit
             """
         )
-        rows = self.session.execute(sql, params).mappings().all()
-        if not rows:
-            or_query = _fallback_or_query(query)
-            if or_query:
-                params = dict(params)
-                params["or_query"] = or_query
-                sql = text(
-                    f"""
-                    SELECT
-                        p.id,
-                        p.citation_path,
-                        p.body,
-                        p.official_url,
-                        p.heading,
-                        p.artigo,
-                        p.paragrafo,
-                        p.inciso,
-                        p.alinea,
-                        p.status,
-                        s.code AS source_code,
-                        s.title AS source_title,
-                        ts_rank_cd(
-                            p.search_vector,
-                            to_tsquery('portuguese', :or_query)
-                        ) AS fts_rank
-                    FROM provisions p
-                    JOIN legal_sources s ON s.id = p.source_id
-                    WHERE p.search_vector @@ to_tsquery('portuguese', :or_query)
-                    {source_clause}
-                    ORDER BY fts_rank DESC, p.id
-                    LIMIT :limit
-                    """
-                )
-                rows = self.session.execute(sql, params).mappings().all()
-        hits = [_hit_from_row(dict(row), fts_rank=float(row["fts_rank"])) for row in rows]
+        rows = [dict(row) for row in self.session.execute(sql, params).mappings().all()]
+        or_query = _fallback_or_query(query)
+        if or_query:
+            or_params = dict(params)
+            or_params["or_query"] = or_query
+            or_sql = text(
+                f"""
+                SELECT
+                    p.id,
+                    p.citation_path,
+                    p.body,
+                    p.official_url,
+                    p.heading,
+                    p.artigo,
+                    p.paragrafo,
+                    p.inciso,
+                    p.alinea,
+                    p.status,
+                    s.code AS source_code,
+                    s.title AS source_title,
+                    ts_rank_cd(
+                        p.search_vector,
+                        to_tsquery('portuguese', :or_query)
+                    ) AS fts_rank
+                FROM provisions p
+                JOIN legal_sources s ON s.id = p.source_id
+                WHERE p.search_vector @@ to_tsquery('portuguese', :or_query)
+                {source_clause}
+                ORDER BY fts_rank DESC, p.id
+                LIMIT :limit
+                """
+            )
+            or_rows = [
+                dict(row) for row in self.session.execute(or_sql, or_params).mappings().all()
+            ]
+            rows = _merge_fts_rows(rows, or_rows, limit)
+        hits = [_hit_from_row(row, fts_rank=float(row["fts_rank"])) for row in rows]
         return _boost_hits(hits, query)
 
     def search_vector(self, embedding: list[float], source: str, limit: int) -> list[Hit]:
@@ -199,9 +201,69 @@ class PostgresStore:
             for row in rows
         ]
 
+
+    def fetch_defining_provisions(self, source: str = "LC-214-2025") -> list[Hit]:
+        """Return LC 214/2025 Art. 1º (and caput of Art. 4º) by exact citation, not loose LIKE."""
+        params: dict[str, object] = {}
+        source_clause = "AND s.code = 'LC-214-2025'"
+        if source not in {"all", "", "LC-214-2025"}:
+            return []
+        sql = text(
+            f"""
+            SELECT
+                p.id,
+                p.citation_path,
+                p.body,
+                p.official_url,
+                p.heading,
+                p.artigo,
+                p.paragrafo,
+                p.inciso,
+                p.alinea,
+                p.status,
+                s.code AS source_code,
+                s.title AS source_title
+            FROM provisions p
+            JOIN legal_sources s ON s.id = p.source_id
+            WHERE (
+                p.citation_path = 'LC 214/2025, Art. 1º'
+                OR p.citation_path LIKE 'LC 214/2025, Art. 1º,%'
+                OR p.citation_path = 'LC 214/2025, Art. 4º'
+            )
+            {source_clause}
+            ORDER BY p.citation_path
+            """
+        )
+        rows = self.session.execute(sql, params).mappings().all()
+        return [_hit_from_row(dict(row), fts_rank=0.5, vector_score=0.0) for row in rows]
+
     def count(self) -> int:
         return int(self.session.query(Provision).count())
 
+
+
+
+def _merge_fts_rows(
+    and_rows: list[dict[str, Any]],
+    or_rows: list[dict[str, Any]],
+    limit: int,
+) -> list[dict[str, Any]]:
+    """Keep AND matches and also surface OR matches (definition articles often miss query words)."""
+    by_id: dict[int, dict[str, Any]] = {}
+    for row in and_rows:
+        item = dict(row)
+        item["fts_rank"] = float(item["fts_rank"]) + 0.15
+        by_id[int(item["id"])] = item
+    for row in or_rows:
+        item = dict(row)
+        rnk = float(item["fts_rank"])
+        existing = by_id.get(int(item["id"]))
+        if existing is None:
+            item["fts_rank"] = rnk
+            by_id[int(item["id"])] = item
+        else:
+            existing["fts_rank"] = max(float(existing["fts_rank"]), rnk)
+    return sorted(by_id.values(), key=lambda row: (-float(row["fts_rank"]), int(row["id"])))[:limit]
 
 
 def _fallback_or_query(query: str) -> str:

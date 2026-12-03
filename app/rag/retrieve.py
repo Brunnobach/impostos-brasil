@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import re
+
 from app.config import Settings, get_settings
 from app.rag.embeddings import get_embedder
-from app.rag.query import analyze_query, tokenize
+from app.rag.query import analyze_query, strip_accents, tokenize
 from app.rag.rrf import reciprocal_rank_fusion
 from app.rag.types import DocumentStore, Hit, RetrievalResult
 
@@ -17,17 +19,20 @@ def retrieve(
     cfg = settings or get_settings()
     analysis = analyze_query(question)
     limit = cfg.retrieval_top_k
-    fts_hits = store.search_fts(question, source, limit)
+    candidate_limit = max(limit * 4, 32)
+    fts_hits = store.search_fts(question, source, candidate_limit)
     mode = "fts"
     fused: list[Hit]
     if cfg.embeddings_enabled:
         embedder = get_embedder(cfg)
         query_vec = embedder.embed([question])[0]
-        vec_hits = store.search_vector(query_vec, source, limit)
+        vec_hits = store.search_vector(query_vec, source, candidate_limit)
         fused = _fuse(fts_hits, vec_hits, k=cfg.rrf_k)
         mode = "hybrid"
     else:
         fused = fts_hits
+    fused = _inject_definitional(store, question, source, fused)
+    fused = _boost_definitional(question, fused)
     fused = fused[:limit]
     confidence = _confidence(question, fused, mode=mode, rrf_k=cfg.rrf_k)
     if analysis.out_of_scope and not analysis.in_scope:
@@ -38,6 +43,79 @@ def retrieve(
         confidence=confidence,
         analysis_out_of_scope=analysis.out_of_scope and not analysis.in_scope,
     )
+
+
+
+_DEFINITIONAL_MARKERS = (
+    "o que e",
+    "o que significa",
+    "qual a diferenca",
+    "quais sao",
+    "o que sao",
+    "o que eh",
+)
+
+
+
+_ART1_PATH = re.compile(r"art\.\s*1[ºo](?=,|$|\s)", re.IGNORECASE)
+
+
+def _is_definitional(question: str) -> bool:
+    lowered = strip_accents(question).lower()
+    return any(marker in lowered for marker in _DEFINITIONAL_MARKERS)
+
+
+def _wanted_definitional_path(path: str) -> bool:
+    normalized = path.replace("º", "o")
+    return (
+        normalized == "LC 214/2025, Art. 1o"
+        or normalized.startswith("LC 214/2025, Art. 1o,")
+        or normalized == "LC 214/2025, Art. 4o"
+    )
+
+
+def _inject_definitional(
+    store: DocumentStore,
+    question: str,
+    source: str,
+    hits: list[Hit],
+) -> list[Hit]:
+    """Guarantee instituting/defining articles enter the candidate list."""
+    if not _is_definitional(question) or source not in {"all", "", "LC-214-2025"}:
+        return hits
+    fetcher = getattr(store, "fetch_defining_provisions", None)
+    if fetcher is None:
+        return hits
+    by_id = {hit.id: hit for hit in hits}
+    for hit in fetcher("LC-214-2025"):
+        if hit.id not in by_id:
+            hit.score = max(float(hit.score or 0.0), 0.5)
+            by_id[hit.id] = hit
+        else:
+            by_id[hit.id].score = max(float(by_id[hit.id].score or 0.0), 0.5)
+    return list(by_id.values())
+
+
+def _boost_definitional(question: str, hits: list[Hit]) -> list[Hit]:
+    lowered = strip_accents(question).lower()
+    if not any(marker in lowered for marker in _DEFINITIONAL_MARKERS):
+        return hits
+    for hit in hits:
+        path = strip_accents(hit.citation_path or "").lower()
+        blob = strip_accents(
+            " ".join(filter(None, [hit.citation_path, hit.heading, hit.body]))
+        ).lower()
+        bonus = 0.0
+        if _ART1_PATH.search(path):
+            bonus += 0.45
+        if "imposto sobre bens e servicos" in blob:
+            bonus += 0.35
+        if "contribuicao social sobre bens e servicos" in blob:
+            bonus += 0.35
+        if bonus:
+            hit.score = float(hit.score or 0.0) + bonus
+    hits.sort(key=lambda hit: hit.score, reverse=True)
+    return hits
 
 
 def _fuse(fts_hits: list[Hit], vec_hits: list[Hit], *, k: int) -> list[Hit]:

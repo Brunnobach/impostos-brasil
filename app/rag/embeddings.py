@@ -72,13 +72,19 @@ class OpenAICompatibleEmbedder:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
-        payload = {"model": self.model, "input": texts}
+        vectors: list[list[float]] = []
+        batch_size = 8
         with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(f"{self.base_url}/embeddings", headers=headers, json=payload)
-            response.raise_for_status()
-            data = response.json()
-        items = sorted(data["data"], key=lambda row: int(row["index"]))
-        vectors = [list(map(float, row["embedding"])) for row in items]
+            for start in range(0, len(texts), batch_size):
+                batch = texts[start : start + batch_size]
+                payload = {"model": self.model, "input": batch}
+                response = client.post(
+                    f"{self.base_url}/embeddings", headers=headers, json=payload
+                )
+                response.raise_for_status()
+                data = response.json()
+                items = sorted(data["data"], key=lambda row: int(row["index"]))
+                vectors.extend(list(map(float, row["embedding"])) for row in items)
         if vectors and len(vectors[0]) != self.dim:
             raise ValueError(
                 f"Embedding dimension mismatch: API returned {len(vectors[0])}, "
