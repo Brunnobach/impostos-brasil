@@ -1,0 +1,270 @@
+---
+code: EC-132-2023
+short_citation: EC 132/2023
+title: Emenda Constitucional nº 132, de 20 de dezembro de 2023
+kind: emenda_constitucional
+year: 2023
+number: 132
+official_url: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm
+published_at: 2023-12-20
+---
+
+EMENDA CONSTITUCIONAL Nº 132, DE 20 DE DEZEMBRO DE 2023
+
+Altera o Sistema Tributário Nacional.
+
+Art. 1º A Constituição Federal passa a vigorar com as seguintes alterações:
+
+TÍTULO VI
+DA TRIBUTAÇÃO E DO ORÇAMENTO
+
+CAPÍTULO I
+DO SISTEMA TRIBUTÁRIO NACIONAL
+
+SEÇÃO I
+DOS PRINCÍPIOS GERAIS
+
+Art. 145. O Sistema Tributário Nacional deve observar os princípios da simplicidade, da transparência, da justiça tributária, da cooperação e da defesa do meio ambiente, nos termos desta Emenda.
+
+§ 3º O Sistema Tributário Nacional deve observar os princípios da simplicidade, da transparência, da justiça tributária, da cooperação e da defesa do meio ambiente.
+
+§ 4º As alterações na legislação tributária buscarão atenuar efeitos regressivos.
+
+Art. 146. Cabe à lei complementar:
+
+III - estabelecer normas gerais em matéria de legislação tributária, especialmente sobre:
+
+c) adequado tratamento tributário ao ato cooperativo praticado pelas sociedades cooperativas, inclusive em relação aos tributos previstos nos arts. 156-A e 195, V;
+
+d) definição de tratamento diferenciado e favorecido para as microempresas e para as empresas de pequeno porte, inclusive regimes especiais ou simplificados no caso dos impostos previstos nos arts. 155, II, e 156-A, das contribuições sociais previstas no art. 195, I e V, e § 12 e da contribuição a que se refere o art. 239.
+
+§ 2º É facultado ao optante pelo regime único de que trata o § 1º apurar e recolher os tributos previstos nos arts. 156-A e 195, V, nos termos estabelecidos nesses artigos, hipótese em que as parcelas a eles relativas não serão cobradas pelo regime único.
+
+§ 3º Na hipótese de o recolhimento dos tributos previstos nos arts. 156-A e 195, V, ser realizado por meio do regime único de que trata o § 1º, enquanto perdurar a opção:
+
+I - não será permitida a apropriação de créditos dos tributos previstos nos arts. 156-A e 195, V, pelo contribuinte optante pelo regime único; e
+
+II - será permitida a apropriação de créditos dos tributos previstos nos arts. 156-A e 195, V, pelo adquirente não optante pelo regime único de que trata o § 1º de bens materiais ou imateriais, inclusive direitos, e de serviços do optante, em montante equivalente ao cobrado por meio do regime único.
+
+Art. 149-B. Os tributos previstos nos arts. 156-A e 195, V, observarão as mesmas regras em relação a:
+
+I - fatos geradores, bases de cálculo, hipóteses de não incidência e sujeitos passivos;
+
+II - imunidades;
+
+III - regimes específicos, diferenciados ou favorecidos de tributação;
+
+IV - regras de não cumulatividade e de creditamento.
+
+Parágrafo único. Os tributos de que trata o caput observarão as imunidades previstas no art. 150, VI, não se aplicando a ambos os tributos o disposto no art. 195, § 7º.
+
+SEÇÃO III
+DOS IMPOSTOS DA UNIÃO
+
+Art. 153. Compete à União instituir impostos sobre:
+
+VIII - produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nos termos de lei complementar.
+
+§ 6º O imposto previsto no inciso VIII do caput deste artigo:
+
+I - não incidirá sobre as exportações nem sobre as operações com energia elétrica e com telecomunicações;
+
+II - incidirá uma única vez sobre o bem ou serviço;
+
+III - não integrará sua própria base de cálculo;
+
+IV - integrará a base de cálculo dos tributos previstos nos arts. 155, II, 156, III, 156-A e 195, V;
+
+V - poderá ter o mesmo fato gerador e base de cálculo de outros tributos;
+
+VI - terá suas alíquotas fixadas em lei ordinária, podendo ser específicas, por unidade de medida adotada, ou ad valorem;
+
+VII - na extração, o imposto será cobrado independentemente da destinação, caso em que a alíquota máxima corresponderá a 1% (um por cento) do valor de mercado do produto.
+
+SEÇÃO V-A
+DO IMPOSTO DE COMPETÊNCIA COMPARTILHADA ENTRE ESTADOS, DISTRITO FEDERAL E MUNICÍPIOS
+
+Art. 156-A. Lei complementar instituirá imposto sobre bens e serviços de competência compartilhada entre Estados, Distrito Federal e Municípios.
+
+§ 1º O imposto previsto no caput será informado pelo princípio da neutralidade e atenderá ao seguinte:
+
+I - incidirá sobre operações com bens materiais ou imateriais, inclusive direitos, ou com serviços;
+
+II - incidirá também sobre a importação de bens materiais ou imateriais, inclusive direitos, ou de serviços realizada por pessoa física ou jurídica, ainda que não seja sujeito passivo habitual do imposto, qualquer que seja a sua finalidade;
+
+III - não incidirá sobre as exportações, assegurados ao exportador a manutenção e o aproveitamento dos créditos relativos às operações nas quais seja adquirente de bem material ou imaterial, inclusive direitos, ou serviço, observado o disposto no § 5º, III;
+
+IV - terá legislação única e uniforme em todo o território nacional, ressalvado o disposto no inciso V;
+
+V - cada ente federativo fixará sua alíquota própria por lei específica;
+
+VI - a alíquota fixada pelo ente federativo na forma do inciso V será a mesma para todas as operações com bens materiais ou imateriais, inclusive direitos, ou com serviços, ressalvadas as hipóteses previstas nesta Constituição;
+
+VII - será cobrado pelo somatório das alíquotas do Estado e do Município de destino da operação;
+
+VIII - será não cumulativo, compensando-se o imposto devido pelo contribuinte com o montante cobrado sobre todas as operações nas quais seja adquirente de bem material ou imaterial, inclusive direito, ou de serviço, excetuadas exclusivamente as consideradas de uso ou consumo pessoal especificadas em lei complementar e as hipóteses previstas nesta Constituição;
+
+IX - não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 153, VIII, e 195, I, "b", IV e V, e da contribuição para o Programa de Integração Social de que trata o art. 239;
+
+X - não será objeto de concessão de incentivos e benefícios financeiros ou fiscais relativos ao imposto ou de regimes específicos, diferenciados ou favorecidos de tributação, excetuadas as hipóteses previstas nesta Constituição;
+
+XI - não incidirá nas prestações de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de recepção livre e gratuita;
+
+XII - resolução do Senado Federal fixará alíquota de referência do imposto para cada esfera federativa, nos termos de lei complementar, que será aplicada se outra não houver sido estabelecida pelo próprio ente federativo;
+
+XIII - sempre que possível, terá seu valor informado, de forma específica, no respectivo documento fiscal.
+
+§ 2º Para fins do disposto no § 1º, V, o Distrito Federal exercerá as competências estadual e municipal na fixação de suas alíquotas.
+
+§ 3º Lei complementar poderá definir como sujeito passivo do imposto a pessoa que concorrer para a realização, a execução ou o pagamento da operação, ainda que residente ou domiciliada no exterior.
+
+§ 4º Para fins de distribuição do produto da arrecadação do imposto, o Comitê Gestor do Imposto sobre Bens e Serviços:
+
+I - reterá montante equivalente ao saldo acumulado de créditos do imposto não compensados pelos contribuintes e não ressarcidos ao final de cada período de apuração e aos valores decorrentes do cumprimento do § 5º, VIII;
+
+II - distribuirá o produto da arrecadação do imposto, deduzida a retenção de que trata o inciso I deste parágrafo, ao ente federativo de destino das operações que não tenham gerado creditamento.
+
+§ 5º Lei complementar disporá sobre:
+
+I - as regras para a distribuição do produto da arrecadação do imposto;
+
+II - o regime de compensação, podendo estabelecer hipóteses em que o aproveitamento do crédito ficará condicionado à verificação do efetivo recolhimento do imposto incidente sobre a operação, desde que:
+
+a) o adquirente possa efetuar o recolhimento do imposto incidente nas suas aquisições de bens ou serviços; ou
+
+b) o recolhimento do imposto ocorra na liquidação financeira da operação;
+
+III - a forma e o prazo para ressarcimento de créditos acumulados pelo contribuinte;
+
+IV - os critérios para a definição do destino da operação;
+
+V - a forma de desoneração da aquisição de bens de capital pelos contribuintes;
+
+VI - as hipóteses de diferimento e desoneração do imposto aplicáveis aos regimes aduaneiros especiais e às zonas de processamento de exportação;
+
+VII - o processo administrativo fiscal do imposto;
+
+VIII - as hipóteses de devolução do imposto a pessoas físicas, inclusive os limites e os beneficiários, com o objetivo de reduzir as desigualdades de renda;
+
+IX - os critérios para as obrigações tributárias acessórias, visando à sua simplificação.
+
+§ 6º Lei complementar disporá sobre regimes específicos de tributação para:
+
+I - combustíveis e lubrificantes sobre os quais o imposto incidirá uma única vez, qualquer que seja a sua finalidade;
+
+II - serviços financeiros, operações com bens imóveis, planos de assistência à saúde e concursos de prognósticos;
+
+III - sociedades cooperativas, que será optativo, com vistas a assegurar sua competitividade;
+
+IV - serviços de hotelaria, parques de diversão e parques temáticos, agências de viagens e de turismo, bares e restaurantes, atividade esportiva desenvolvida por Sociedade Anônima do Futebol e aviação regional;
+
+V - operações alcançadas por tratado ou convenção internacional;
+
+VI - serviços de transporte coletivo de passageiros rodoviário intermunicipal e interestadual, ferroviário e hidroviário.
+
+§ 10. Os Estados, o Distrito Federal e os Municípios poderão optar por vincular suas alíquotas à alíquota de referência de que trata o § 1º, XII.
+
+Art. 156-B. Os Estados, o Distrito Federal e os Municípios exercerão de forma integrada, exclusivamente por meio do Comitê Gestor do Imposto sobre Bens e Serviços, nos termos e limites estabelecidos nesta Constituição e em lei complementar, as seguintes competências administrativas relativas ao imposto de que trata o art. 156-A:
+
+I - editar regulamento único e uniformizar a interpretação e a aplicação da legislação do imposto;
+
+II - arrecadar o imposto, efetuar as compensações e distribuir o produto da arrecadação entre Estados, Distrito Federal e Municípios;
+
+III - decidir o contencioso administrativo.
+
+§ 1º O Comitê Gestor do Imposto sobre Bens e Serviços, entidade pública sob regime especial, terá independência técnica, administrativa, orçamentária e financeira.
+
+§ 2º Na forma da lei complementar:
+
+I - os Estados, o Distrito Federal e os Municípios serão representados, de forma paritária, na instância máxima de deliberação do Comitê Gestor do Imposto sobre Bens e Serviços;
+
+II - será assegurada a alternância na presidência do Comitê Gestor entre o conjunto dos Estados e o Distrito Federal e o conjunto dos Municípios e o Distrito Federal;
+
+III - o Comitê Gestor será financiado por percentual do produto da arrecadação do imposto destinado a cada ente federativo.
+
+§ 3º A participação dos entes federativos na instância máxima de deliberação do Comitê Gestor do Imposto sobre Bens e Serviços observará a seguinte composição:
+
+I - 27 (vinte e sete) membros, representando cada Estado e o Distrito Federal;
+
+II - 27 (vinte e sete) membros, representando o conjunto dos Municípios e do Distrito Federal.
+
+§ 6º O Comitê Gestor do Imposto sobre Bens e Serviços, a administração tributária da União e a Procuradoria-Geral da Fazenda Nacional compartilharão informações fiscais relacionadas aos tributos previstos nos arts. 156-A e 195, V, e atuarão com vistas a harmonizar normas, interpretações, obrigações acessórias e procedimentos a eles relativos.
+
+SEÇÃO I
+DAS NORMAS GERAIS
+
+Art. 195. A seguridade social será financiada por toda a sociedade, de forma direta e indireta, nos termos da lei, mediante recursos provenientes dos orçamentos da União, dos Estados, do Distrito Federal e dos Municípios, e das seguintes contribuições sociais:
+
+V - sobre bens e serviços, nos termos de lei complementar.
+
+§ 15. A contribuição prevista no inciso V do caput poderá ter sua alíquota fixada em lei ordinária.
+
+§ 16. Aplica-se à contribuição prevista no inciso V do caput o disposto no art. 156-A, § 1º, I a VI, VIII, X a XIII, § 3º, § 5º, II a VI e IX, e §§ 6º a 11 e 13.
+
+§ 17. A contribuição prevista no inciso V do caput não integrará sua própria base de cálculo nem a dos tributos previstos nos arts. 153, VIII, 156-A e 195, I, "b", e IV, e da contribuição para o Programa de Integração Social de que trata o art. 239.
+
+§ 18. Lei estabelecerá as hipóteses de devolução da contribuição prevista no inciso V do caput a pessoas físicas, inclusive em relação a limites e beneficiários, com o objetivo de reduzir as desigualdades de renda.
+
+Art. 8º Fica criada a Cesta Básica Nacional de Alimentos, que considerará a diversidade regional e cultural da alimentação do País e garantirá a alimentação saudável e nutricionalmente adequada, em observância ao direito social à alimentação previsto no art. 6º da Constituição Federal.
+
+Parágrafo único. Os produtos destinados à alimentação humana que compõem a Cesta Básica Nacional de Alimentos terão alíquotas zero dos tributos previstos nos arts. 156-A e 195, V, da Constituição Federal, nos termos de lei complementar.
+
+Art. 2º O Ato das Disposições Constitucionais Transitórias passa a vigorar com as seguintes alterações:
+
+ATO DAS DISPOSIÇÕES CONSTITUCIONAIS TRANSITÓRIAS
+
+Art. 92-B. As leis instituidoras dos tributos previstos nos arts. 156-A e 195, V, da Constituição Federal estabelecerão os mecanismos necessários, com ou sem contrapartidas, para manter, em caráter geral, o diferencial competitivo assegurado à Zona Franca de Manaus pelos arts. 40 e 92-A e às áreas de livre comércio existentes em 31 de maio de 2023, nos níveis estabelecidos pela legislação relativa aos tributos extintos a que se referem os arts. 126 a 129, todos deste Ato das Disposições Constitucionais Transitórias.
+
+§ 1º Para assegurar o disposto no caput, serão utilizados, isolada ou cumulativamente, instrumentos fiscais, econômicos ou financeiros.
+
+§ 2º Lei complementar instituirá Fundo de Sustentabilidade e Diversificação Econômica do Estado do Amazonas, que será constituído com recursos da União e por ela gerido, com a efetiva participação do Estado do Amazonas na definição das políticas, com o objetivo de fomentar o desenvolvimento e a diversificação das atividades econômicas no Estado.
+
+Art. 124. A transição para os tributos previstos no art. 156-A e no art. 195, V, todos da Constituição Federal, atenderá aos critérios estabelecidos nos arts. 125 a 133 deste Ato das Disposições Constitucionais Transitórias.
+
+Parágrafo único. A contribuição prevista no art. 195, V, será instituída pela mesma lei complementar de que trata o art. 156-A, ambos da Constituição Federal.
+
+Art. 125. Em 2026, o imposto previsto no art. 156-A será cobrado à alíquota estadual de 0,1% (um décimo por cento), e a contribuição prevista no art. 195, V, ambos da Constituição Federal, será cobrada à alíquota de 0,9% (nove décimos por cento).
+
+§ 1º O montante recolhido na forma do caput será compensado com o valor devido das contribuições previstas no art. 195, I, "b", e IV, e da contribuição para o Programa de Integração Social a que se refere o art. 239, ambos da Constituição Federal.
+
+§ 2º Caso o contribuinte não possua débitos suficientes para efetuar a compensação de que trata o § 1º, o valor recolhido poderá ser compensado com qualquer outro tributo federal ou ser ressarcido em até 60 (sessenta) dias, mediante requerimento.
+
+§ 4º Durante o período de que trata o caput, os sujeitos passivos que cumprirem as obrigações acessórias relativas aos tributos referidos no caput poderão ser dispensados do seu recolhimento, nos termos de lei complementar.
+
+DA EXTINÇÃO DO PIS, DA COFINS E DA COBRANÇA DO IMPOSTO SELETIVO
+
+Art. 126. A partir de 2027:
+
+I - serão cobrados:
+
+a) a contribuição prevista no art. 195, V, da Constituição Federal;
+
+b) o imposto previsto no art. 153, VIII, da Constituição Federal;
+
+II - serão extintas as contribuições previstas no art. 195, I, "b", e IV, e a contribuição para o Programa de Integração Social de que trata o art. 239, todos da Constituição Federal, desde que instituída a contribuição referida na alínea "a" do inciso I;
+
+III - o imposto previsto no art. 153, IV, da Constituição Federal:
+
+a) terá suas alíquotas reduzidas a zero, exceto em relação aos produtos que tenham industrialização incentivada na Zona Franca de Manaus, conforme critérios estabelecidos em lei complementar; e
+
+b) não incidirá de forma cumulativa com o imposto previsto no art. 153, VIII, da Constituição Federal.
+
+Art. 127. Em 2027 e 2028, o imposto previsto no art. 156-A da Constituição Federal será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).
+
+Parágrafo único. No período referido no caput, a alíquota da contribuição prevista no art. 195, V, da Constituição Federal, será reduzida em 0,1 (um décimo) ponto percentual.
+
+Art. 128. De 2029 a 2032, as alíquotas dos impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal, serão fixadas nas seguintes proporções das alíquotas fixadas nas respectivas legislações:
+
+I - 9/10 (nove décimos), em 2029;
+
+II - 8/10 (oito décimos), em 2030;
+
+III - 7/10 (sete décimos), em 2031;
+
+IV - 6/10 (seis décimos), em 2032.
+
+DA EXTINÇÃO DO ICMS E DO ISS
+
+Art. 129. Ficam extintos, a partir de 2033, os impostos previstos nos arts. 155, II, e 156, III, da Constituição Federal.
+
+Art. 130. Resolução do Senado Federal fixará, para todas as esferas federativas, as alíquotas de referência dos tributos previstos nos arts. 156-A e 195, V, da Constituição Federal, observados a forma de cálculo e os limites previstos em lei complementar, de forma a assegurar a equivalência de receita na transição.

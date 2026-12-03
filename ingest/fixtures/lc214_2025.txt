@@ -1,0 +1,369 @@
+---
+code: LC-214-2025
+short_citation: LC 214/2025
+title: Lei Complementar nº 214, de 16 de janeiro de 2025
+kind: lei_complementar
+year: 2025
+number: 214
+official_url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
+published_at: 2025-01-16
+---
+
+LEI COMPLEMENTAR Nº 214, DE 16 DE JANEIRO DE 2025
+
+Institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS) e o Imposto Seletivo (IS); cria o Comitê Gestor do IBS e altera a legislação tributária.
+
+LIVRO I
+DAS NORMAS GERAIS DO IBS E DA CBS
+
+TÍTULO I
+DA INCIDÊNCIA, DAS ALÍQUOTAS E DO RECOLHIMENTO
+
+CAPÍTULO I
+DOS TRIBUTOS INSTITUÍDOS
+
+Art. 1º Ficam instituídos:
+
+I - o Imposto sobre Bens e Serviços (IBS), de competência compartilhada entre Estados, Municípios e Distrito Federal, de que trata o art. 156-A da Constituição Federal; e
+
+II - a Contribuição Social sobre Bens e Serviços (CBS), de competência da União, de que trata o inciso V do caput do art. 195 da Constituição Federal.
+
+Art. 2º O IBS e a CBS são informados pelo princípio da neutralidade, segundo o qual esses tributos devem evitar distorcer as decisões de consumo e de organização da atividade econômica, observadas as exceções previstas na Constituição Federal e nesta Lei Complementar.
+
+Art. 3º Para fins desta Lei Complementar, consideram-se:
+
+I - operações com:
+
+a) bens todas e quaisquer que envolvam bens móveis ou imóveis, materiais ou imateriais, inclusive direitos;
+
+b) serviços todas as demais que não sejam enquadradas como operações com bens nos termos da alínea "a" deste inciso;
+
+II - fornecimento:
+
+a) entrega ou disponibilização de bem material;
+
+b) instituição, transferência, cessão, concessão, licenciamento ou disponibilização de bem imaterial, inclusive direito;
+
+c) prestação ou disponibilização de serviço;
+
+III - fornecedor: pessoa física ou jurídica que, residente ou domiciliado no País ou no exterior, realiza o fornecimento;
+
+IV - adquirente: aquele obrigado ao pagamento ou a qualquer outra forma de contraprestação pelo fornecimento de bem ou serviço;
+
+V - destinatário: aquele a quem for fornecido o bem ou serviço, podendo ser o próprio adquirente ou não.
+
+DAS HIPÓTESES DE INCIDÊNCIA
+
+Art. 4º O IBS e a CBS incidem sobre operações onerosas com bens ou com serviços.
+
+§ 1º As operações não onerosas com bens ou com serviços serão tributadas nas hipóteses expressamente previstas nesta Lei Complementar.
+
+§ 2º Para fins do disposto neste artigo, considera-se operação onerosa com bens ou com serviços qualquer fornecimento com contraprestação, incluindo o decorrente de:
+
+I - compra e venda, troca ou permuta, dação em pagamento e demais espécies de alienação;
+
+II - locação;
+
+III - licenciamento, concessão, cessão;
+
+IV - mútuo oneroso;
+
+V - doação com contraprestação em benefício do doador;
+
+VI - instituição onerosa de direitos reais;
+
+VII - arrendamento, inclusive mercantil; e
+
+VIII - prestação de serviços.
+
+§ 3º São irrelevantes para a caracterização das operações de que trata este artigo:
+
+I - o título jurídico pelo qual o bem encontra-se na posse do fornecedor;
+
+II - a espécie, tipo ou forma jurídica, a validade jurídica e os efeitos dos atos ou negócios jurídicos;
+
+III - a obtenção de lucro com a operação; e
+
+IV - o cumprimento de exigências legais, regulamentares ou administrativas.
+
+Art. 5º O IBS e a CBS também incidem sobre as seguintes operações:
+
+I - fornecimento não oneroso ou a valor inferior ao de mercado de bens e serviços, nas hipóteses previstas nesta Lei Complementar;
+
+II - fornecimento de brindes e bonificações;
+
+III - transmissão, pelo contribuinte, para sócio ou acionista que não seja contribuinte no regime regular, de bens cuja aquisição tenha permitido a apropriação de créditos;
+
+IV - demais fornecimentos não onerosos ou a valor inferior ao de mercado de bens e serviços por contribuinte a parte relacionada.
+
+Art. 6º O IBS e a CBS não incidem sobre:
+
+I - fornecimento de serviços por pessoas físicas em decorrência de relação de emprego com o contribuinte;
+
+II - transferência de bens entre estabelecimentos pertencentes ao mesmo contribuinte, observada a obrigatoriedade de emissão de documento fiscal eletrônico;
+
+III - baixa, liquidação e transmissão, incluindo alienação, de participação societária;
+
+IV - transmissão de bens em decorrência de fusão, cisão e incorporação e de integralização e devolução de capital;
+
+V - rendimentos financeiros, exceto quando incluídos na base de cálculo no regime específico de serviços financeiros;
+
+VIII - doações sem contraprestação em benefício do doador.
+
+DAS ALÍQUOTAS-PADRÃO
+
+Art. 14. As alíquotas da CBS e do IBS serão fixadas por lei específica do respectivo ente federativo, nos seguintes termos:
+
+I - a União fixará a alíquota da CBS;
+
+II - cada Estado fixará sua alíquota do IBS;
+
+III - cada Município fixará sua alíquota do IBS; e
+
+IV - o Distrito Federal exercerá as competências estadual e municipal na fixação de suas alíquotas.
+
+§ 2º Ao fixar sua alíquota, cada ente federativo poderá:
+
+I - vinculá-la à alíquota de referência da respectiva esfera federativa, de que trata o art. 18 desta Lei Complementar, por meio de acréscimo ou decréscimo de pontos percentuais; ou
+
+II - defini-la sem vinculação à alíquota de referência da respectiva esfera federativa.
+
+§ 3º Na ausência de lei específica que estabeleça a alíquota do ente federativo, será aplicada a alíquota de referência da respectiva esfera federativa.
+
+Art. 15. A alíquota do IBS incidente sobre cada operação corresponderá:
+
+I - à soma:
+
+a) da alíquota do Estado de destino da operação; e
+
+b) da alíquota do Município de destino da operação; ou
+
+II - à alíquota do Distrito Federal, quando este for o destino da operação.
+
+Parágrafo único. Para fins do disposto neste artigo, o destino da operação é o local da ocorrência da operação, definido nos termos do art. 11 desta Lei Complementar.
+
+Art. 16. A alíquota fixada por cada ente federativo na forma do art. 14 desta Lei Complementar será a mesma para todas as operações com bens ou com serviços, ressalvadas as hipóteses previstas nesta Lei Complementar.
+
+Parágrafo único. As reduções de alíquotas estabelecidas nos regimes diferenciados e específicos de que tratam os Títulos IV e V deste Livro serão aplicadas sobre a alíquota de cada ente federativo, ressalvados os casos de aplicação de alíquota nacionalmente uniforme.
+
+Art. 18. As alíquotas de referência serão fixadas por resolução do Senado Federal:
+
+I - para a CBS, de 2027 a 2035, nos termos dos arts. 353 a 359, 366, 368 e 369 desta Lei Complementar;
+
+II - para o IBS, de 2029 a 2035, nos termos dos arts. 361 a 366 e 369 desta Lei Complementar;
+
+III - para o IBS e a CBS, após 2035, as vigentes no ano anterior.
+
+DO RECOLHIMENTO E DA EXTINÇÃO DO DÉBITO
+
+Art. 27. Os débitos do IBS e da CBS decorrentes da incidência sobre operações com bens ou com serviços serão extintos mediante as seguintes modalidades:
+
+I - compensação com créditos, respectivamente, de IBS e de CBS apropriados pelo contribuinte, nos termos dos arts. 47 a 56 e das demais disposições desta Lei Complementar;
+
+II - pagamento pelo contribuinte;
+
+III - recolhimento na liquidação financeira da operação (split payment), nos termos dos arts. 31 a 35 desta Lei Complementar;
+
+IV - recolhimento pelo adquirente, nos termos do art. 36 desta Lei Complementar; ou
+
+V - pagamento por aquele a quem esta Lei Complementar atribuir responsabilidade.
+
+DO RECOLHIMENTO NA LIQUIDAÇÃO FINANCEIRA (SPLIT PAYMENT)
+
+Art. 31. Nas transações de pagamento relativas a operações com bens ou com serviços, os prestadores de serviços de pagamento eletrônico e as instituições operadoras de sistemas de pagamentos deverão segregar e recolher ao Comitê Gestor do IBS e à RFB, no momento da liquidação financeira da transação (split payment), os valores do IBS e da CBS, de acordo com o disposto nesta Subseção.
+
+§ 1º Os procedimentos do split payment previstos nesta Subseção compreendem:
+
+I - o procedimento padrão, de que trata o art. 32 desta Lei Complementar; e
+
+II - o procedimento simplificado, de que trata o art. 33 desta Lei Complementar.
+
+§ 2º Atos conjuntos do Comitê Gestor do IBS e da RFB disciplinarão o disposto nesta Subseção, inclusive no que se refere às atribuições dos prestadores de serviços de pagamento eletrônico e das instituições operadoras de sistemas de pagamento, considerando as características de cada arranjo de pagamento e das operações com bens e serviços.
+
+§ 3º O disposto nesta Subseção aplica-se a todos os prestadores de serviços de pagamento eletrônico de que trata o caput deste artigo, participantes de arranjos de pagamento, abertos e fechados, públicos e privados, inclusive os participantes e arranjos que não estão sujeitos à regulação do Banco Central do Brasil.
+
+Art. 32. O procedimento padrão do split payment obedecerá ao disposto neste artigo.
+
+§ 1º O originador da transação de pagamento deverá transmitir ao prestador de serviço de pagamento informações que permitam:
+
+I - a vinculação das operações com a transação de pagamento; e
+
+II - a identificação dos valores do IBS e da CBS incidentes sobre as operações.
+
+§ 3º Antes da disponibilização dos recursos ao fornecedor, o prestador de serviço de pagamento ou a instituição operadora do sistema de pagamento deverá, com base nas informações recebidas, consultar sistema do Comitê Gestor do IBS e da RFB sobre os valores a serem segregados e recolhidos.
+
+Art. 33. O procedimento simplificado do split payment será opcional e obedecerá ao disposto neste artigo.
+
+§ 1º No procedimento simplificado de que trata o caput deste artigo, os valores do IBS e da CBS a serem segregados e recolhidos pelo prestador de serviço de pagamento ou pela instituição operadora do sistema de pagamentos serão calculados com base em percentual preestabelecido do valor das operações.
+
+DA NÃO CUMULATIVIDADE
+
+Art. 47. O contribuinte sujeito ao regime regular poderá apropriar créditos do IBS e da CBS quando ocorrer a extinção por qualquer das modalidades previstas no art. 27 dos débitos relativos às operações em que seja adquirente, excetuadas exclusivamente aquelas consideradas de uso ou consumo pessoal, nos termos do art. 57 desta Lei Complementar, e as demais hipóteses previstas nesta Lei Complementar.
+
+§ 1º A apropriação dos créditos de que trata o caput deste artigo:
+
+I - será realizada de forma segregada para o IBS e para a CBS, vedadas, em qualquer hipótese, a compensação de créditos de IBS com valores devidos de CBS e a compensação de créditos de CBS com valores devidos de IBS; e
+
+II - está condicionada à comprovação da operação por meio de documento fiscal eletrônico idôneo.
+
+§ 3º O disposto neste artigo aplica-se, inclusive, nas aquisições de bem ou serviço fornecido por optante pelo Simples Nacional.
+
+§ 9º Na hipótese de o pagamento do IBS e da CBS ser realizado por meio do Simples Nacional, quando não for exercida a opção pelo regime regular:
+
+I - não será permitida a apropriação de créditos do IBS e da CBS pelo optante pelo Simples Nacional; e
+
+II - será permitida ao contribuinte sujeito ao regime regular do IBS e da CBS a apropriação de créditos do IBS e da CBS correspondentes aos valores desses tributos pagos na aquisição de bens e de serviços de optante pelo Simples Nacional, em montante equivalente ao devido por meio desse regime.
+
+DOS BENS E SERVIÇOS DE USO OU CONSUMO PESSOAL
+
+Art. 57. Consideram-se de uso ou consumo pessoal:
+
+I - os seguintes bens e serviços:
+
+a) joias, pedras e metais preciosos;
+
+b) obras de arte e antiguidades de valor histórico ou arqueológico;
+
+c) bebidas alcoólicas;
+
+d) derivados do tabaco;
+
+e) armas e munições;
+
+f) bens e serviços recreativos, esportivos e estéticos.
+
+DA EXPORTAÇÃO
+
+Art. 79. São imunes ao IBS e à CBS as exportações de bens e de serviços, assegurada a manutenção e o aproveitamento dos créditos relativos às operações anteriores.
+
+Parágrafo único. O exportador poderá apropriar e utilizar os créditos do IBS e da CBS incidentes nas aquisições de bens e serviços utilizados na exportação, inclusive para ressarcimento.
+
+TÍTULO III
+DA DEVOLUÇÃO PERSONALIZADA DO IBS E DA CBS (CASHBACK)
+
+Art. 112. Serão devolvidos, nos termos e limites previstos neste Capítulo, para pessoas físicas que forem integrantes de famílias de baixa renda:
+
+I - a CBS, pela União; e
+
+II - o IBS, pelos Estados, pelo Distrito Federal e pelos Municípios.
+
+Art. 113. O destinatário das devoluções previstas neste Capítulo será aquele responsável por unidade familiar de família de baixa renda cadastrada no Cadastro Único para Programas Sociais do Governo Federal (CadÚnico) e que observar, cumulativamente, os seguintes requisitos:
+
+I - possuir renda familiar mensal per capita de até meio salário-mínimo nacional;
+
+II - ser residente no território nacional; e
+
+III - possuir inscrição em situação regular no CPF.
+
+§ 1º O destinatário será incluído de forma automática na sistemática de devoluções, podendo, a qualquer tempo, solicitar a sua exclusão.
+
+Art. 118. O percentual a ser aplicado nos termos do art. 117 desta Lei Complementar será de:
+
+I - 100% (cem por cento) para a CBS e 20% (vinte por cento) para o IBS na aquisição de botijão de até 13 kg (treze quilogramas) de gás liquefeito de petróleo, nas operações de fornecimento domiciliar de energia elétrica, abastecimento de água, esgotamento sanitário e gás canalizado e nas operações de fornecimento de telecomunicações; e
+
+II - 20% (vinte por cento) para a CBS e para o IBS, nos demais casos.
+
+§ 1º A União, os Estados, o Distrito Federal e os Municípios poderão, por lei específica, fixar percentuais de devolução da sua parcela da CBS ou do IBS superiores aos previstos nos incisos I e II do caput.
+
+§ 3º O disposto no § 1º deste artigo não se aplica ao percentual de devolução da CBS de que trata o inciso I do caput.
+
+DA CESTA BÁSICA NACIONAL DE ALIMENTOS
+
+Art. 125. Ficam reduzidas a zero as alíquotas do IBS e da CBS incidentes sobre as vendas de produtos destinados à alimentação humana relacionados no Anexo I desta Lei Complementar, com a especificação das respectivas classificações da NCM/SH, que compõem a Cesta Básica Nacional de Alimentos, criada nos termos do art. 8º da Emenda Constitucional nº 132, de 20 de dezembro de 2023.
+
+Parágrafo único. Aplica-se o disposto nos §§ 1º e 2º do art. 126 desta Lei Complementar às reduções de alíquotas de que trata o caput deste artigo.
+
+Art. 126. Ficam instituídos regimes diferenciados do IBS e da CBS, de maneira uniforme em todo o território nacional, conforme estabelecido neste Título, com a aplicação de alíquotas reduzidas ou com a concessão de créditos presumidos, assegurados os respectivos ajustes nas alíquotas de referência do IBS e da CBS, com vistas a reequilibrar a arrecadação.
+
+Art. 127. Ficam reduzidas em 30% (trinta por cento) as alíquotas do IBS e da CBS incidentes sobre a prestação de serviços pelos seguintes profissionais, que exercerem atividades intelectuais de natureza científica, literária ou artística, submetidas à fiscalização por conselho profissional, tais como advogados, administradores, arquitetos, contabilistas, economistas, engenheiros e médicos veterinários.
+
+Art. 128. Ficam reduzidas em 60% (sessenta por cento) as alíquotas do IBS e da CBS incidentes sobre operações com serviços de educação, serviços de saúde, dispositivos médicos, medicamentos, alimentos destinados ao consumo humano, produtos de higiene e limpeza, produtos agropecuários, produções artísticas e culturais, desporto e segurança nacional, nos termos dos Anexos desta Lei Complementar.
+
+TÍTULO V
+DOS REGIMES ESPECÍFICOS
+
+CAPÍTULO I
+DOS COMBUSTÍVEIS
+
+Art. 172. Os combustíveis ficam sujeitos a regime específico de incidência do IBS e da CBS, no qual os tributos incidem uma única vez sobre a quantidade do produto, com alíquotas específicas por unidade de medida, uniformes em todo o território nacional.
+
+Art. 181. Os serviços financeiros ficam sujeitos a regime específico de incidência do IBS e da CBS, de acordo com o disposto neste Capítulo.
+
+TÍTULO VIII
+DA TRANSIÇÃO
+
+Art. 342. A transição para o IBS atenderá aos critérios estabelecidos nesta Seção e nos arts. 125 a 133 do Ato das Disposições Constitucionais Transitórias, na redação dada pela Emenda Constitucional nº 132, de 20 de dezembro de 2023.
+
+Art. 343. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026, o IBS será cobrado mediante aplicação da alíquota estadual de 0,1% (um décimo por cento).
+
+Art. 344. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, o IBS será cobrado à alíquota estadual de 0,05% (cinco centésimos por cento) e à alíquota municipal de 0,05% (cinco centésimos por cento).
+
+Art. 346. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026, a CBS será cobrada mediante aplicação da alíquota de 0,9% (nove décimos por cento).
+
+Art. 347. Em relação aos fatos geradores ocorridos de 1º de janeiro de 2027 a 31 de dezembro de 2028, a alíquota da CBS será aquela fixada nos termos do art. 14, reduzida em 0,1 (um décimo) ponto percentual, exceto em relação aos combustíveis sujeitos ao regime específico.
+
+Art. 348. Em relação aos fatos geradores ocorridos de 1º de janeiro a 31 de dezembro de 2026:
+
+I - o montante recolhido do IBS e da CBS será compensado com o valor devido, no mesmo período de apuração, das contribuições para o PIS e a Cofins;
+
+III - as alíquotas do IBS e da CBS previstas nos arts. 343 e 346 desta Lei Complementar:
+
+c) não serão aplicadas em relação às operações dos contribuintes optantes pelo Simples Nacional.
+
+§ 1º Fica dispensado o recolhimento do IBS e da CBS relativo aos fatos geradores ocorridos no período indicado no caput em relação aos sujeitos passivos que cumprirem as obrigações acessórias previstas na legislação.
+
+Art. 349. Observadas a forma de cálculo e os limites previstos nesta Seção, resolução do Senado Federal fixará:
+
+I - para os anos de 2027 a 2033, a alíquota de referência da CBS;
+
+II - para os anos de 2029 a 2033:
+
+a) a alíquota de referência do IBS para os Estados;
+
+b) a alíquota de referência do IBS para os Municípios;
+
+c) a alíquota de referência do IBS para o Distrito Federal, que corresponderá à soma das alíquotas de referência previstas nas alíneas "a" e "b" deste inciso.
+
+LIVRO II
+DO IMPOSTO SELETIVO
+
+Art. 409. Fica instituído o Imposto Seletivo, de que trata o inciso VIII do art. 153 da Constituição Federal, incidente sobre a produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente.
+
+§ 1º Para fins de incidência do Imposto Seletivo, consideram-se prejudiciais à saúde ou ao meio ambiente os bens classificados nos códigos da NCM/SH e o carvão mineral, e os serviços listados no Anexo XVII, referentes a:
+
+I - veículos;
+
+II - embarcações e aeronaves;
+
+III - produtos fumígenos;
+
+IV - bebidas alcoólicas;
+
+V - bebidas açucaradas;
+
+VI - bens minerais;
+
+VII - concursos de prognósticos e fantasy sport.
+
+Art. 410. O Imposto Seletivo incidirá uma única vez sobre o bem ou serviço, sendo vedado qualquer tipo de aproveitamento de crédito do imposto com operações anteriores ou geração de créditos para operações posteriores.
+
+Art. 411. Compete à RFB a administração e a fiscalização do Imposto Seletivo.
+
+Art. 413. O Imposto Seletivo não incide sobre:
+
+II - as operações com energia elétrica e com telecomunicações; e
+
+III - os bens e serviços cujas alíquotas sejam reduzidas nos termos da Emenda Constitucional nº 132, de 20 de dezembro de 2023.
+
+LIVRO III
+DA ZONA FRANCA DE MANAUS E DISPOSIÇÕES FINAIS
+
+Art. 439. Ficam assegurados à Zona Franca de Manaus os mecanismos necessários para manter o diferencial competitivo em relação aos tributos instituídos por esta Lei Complementar, nos termos do art. 92-B do Ato das Disposições Constitucionais Transitórias.
+
+Art. 445. Ficam reduzidas a zero as alíquotas do IBS e da CBS incidentes nas vendas de bens industrializados nacionais a contribuintes habilitados na Zona Franca de Manaus, nos termos do regulamento.
+
+Art. 544. Esta Lei Complementar entra em vigor na data de sua publicação, produzindo efeitos:
+
+I - a partir de 1º de janeiro de 2026, em relação ao IBS e à CBS, observado o calendário de transição;
+
+II - a partir de 2027, em relação ao Imposto Seletivo.

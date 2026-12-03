@@ -1,0 +1,28 @@
+<article class="answer-panel" data-testid="answer-panel">
+  {% if result.refused %}
+  <p class="refusal" data-testid="refusal">{{ result.answer }}</p>
+  {% else %}
+  <div class="answer-body">{{ result | render_answer }}</div>
+  <section class="citations">
+    <h2>Dispositivos recuperados</h2>
+    <ol>
+      {% for cite in result.citations %}
+      <li>
+        <button type="button" class="cite-row"
+                hx-get="/dispositivo/{{ cite.id }}"
+                hx-target="#drawer-body"
+                hx-swap="innerHTML"
+                onclick="document.getElementById('drawer').showModal()">
+          <span class="cite-index">[{{ cite.index }}]</span>
+          <span>
+            <strong>{{ cite.citation_path }}</strong>
+            <small>{{ cite.excerpt }}</small>
+          </span>
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+  <p class="mode-note">Modo de busca: {{ "híbrido (FTS + vetorial)" if result.mode == "hybrid" else "somente FTS (sem embeddings)" }} · confiança {{ "%.0f"|format(result.confidence * 100) }}%</p>
+</article>

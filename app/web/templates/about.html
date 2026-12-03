@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sobre · Impostos Brasil{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Sobre esta ferramenta</h1>
+  <p>
+    O Impostos Brasil é um aplicativo de pesquisa legislativa da Reforma Tributária
+    do consumo. Ele indexa trechos da
+    <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener noreferrer">Emenda Constitucional nº 132/2023</a>
+    e da
+    <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener noreferrer">Lei Complementar nº 214/2025</a>
+    (IBS, CBS e Imposto Seletivo) e responde perguntas com citação obrigatória do dispositivo.
+  </p>
+  <h2>Como usar</h2>
+  <ol>
+    <li>Formule a pergunta em português, com o termo jurídico ou o número do artigo.</li>
+    <li>Filtre por EC 132/2023, LC 214/2025 ou busque em todo o corpus.</li>
+    <li>Abra as citações para ler o trecho e ir ao texto oficial no Planalto.</li>
+    <li>Use “Consultar artigo” para localizar um dispositivo pelo número.</li>
+  </ol>
+  <h2>Limites</h2>
+  <p>{{ disclaimer }}</p>
+  <p>
+    O corpus da v1 é um recorte dos dispositivos centrais, suficiente para desenvolvimento
+    local e avaliação. Para o texto integral, consulte o Planalto. A ferramenta recusa
+    perguntas fora do âmbito da Reforma Tributária do consumo.
+  </p>
+  <h2>Tecnologia</h2>
+  <p>
+    Busca híbrida: PostgreSQL full-text em português combinada com similaridade
+    vetorial (pgvector) via Reciprocal Rank Fusion. Sem embeddings, cai automaticamente
+    para FTS. Código-fonte: MIT, em
+    <a href="https://github.com/Brunnobach/impostos-brasil">github.com/Brunnobach/impostos-brasil</a>.
+  </p>
+</article>
+{% endblock %}

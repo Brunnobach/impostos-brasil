@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Pesquisar · Impostos Brasil{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Pesquisa legislativa fundamentada</p>
+  <h1>Pergunte à Reforma Tributária com citação do dispositivo.</h1>
+  <p class="lede">
+    Respostas ancoradas na EC 132/2023 e na LC 214/2025. Sem chute: se não houver base
+    nos textos indexados, a ferramenta recusa.
+  </p>
+</section>
+
+<form class="search-form" method="post" action="/"
+      hx-post="/ask" hx-target="#resultado" hx-swap="innerHTML" hx-indicator="#spinner">
+  <label for="question">Pergunta</label>
+  <textarea id="question" name="question" rows="3" required minlength="3" maxlength="2000"
+            placeholder="Ex.: O que é o split payment na LC 214/2025?">{{ question }}</textarea>
+
+  <fieldset class="source-filter">
+    <legend>Filtrar norma</legend>
+    <label><input type="radio" name="source" value="all" {% if source == "all" %}checked{% endif %}> Todos</label>
+    <label><input type="radio" name="source" value="EC-132-2023" {% if source == "EC-132-2023" %}checked{% endif %}> EC 132/2023</label>
+    <label><input type="radio" name="source" value="LC-214-2025" {% if source == "LC-214-2025" %}checked{% endif %}> LC 214/2025</label>
+  </fieldset>
+
+  <button type="submit" class="primary">Pesquisar</button>
+  <span id="spinner" class="htmx-indicator">Consultando o corpus…</span>
+</form>
+
+<ul class="examples">
+  {% for item in examples %}
+  <li>
+    <button type="button" class="chip" onclick="document.getElementById('question').value = this.textContent; document.querySelector('.search-form').requestSubmit();">{{ item }}</button>
+  </li>
+  {% endfor %}
+</ul>
+
+<div id="resultado">
+  {% if result %}
+    {% include "_answer.html" %}
+  {% endif %}
+</div>
+{% endblock %}

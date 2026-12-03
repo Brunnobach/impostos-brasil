@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "question": "O que é o IBS?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 1º", "Art. 156-A"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q02",
+    "question": "O que é a CBS?",
+    "expect_refusal": false,
+    "expected_citations": ["CBS", "Art. 1º"],
+    "expected_source": "LC-214-2025"
+  },
+  {
+    "id": "q03",
+    "question": "O que é o Imposto Seletivo?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 409", "Art. 153"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q04",
+    "question": "O que é o split payment na reforma tributária?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 31", "split payment"],
+    "expected_source": "LC-214-2025"
+  },
+  {
+    "id": "q05",
+    "question": "O que é a alíquota de referência do IBS e da CBS?",
+    "expect_refusal": false,
+    "expected_citations": ["alíquota de referência", "Art. 18"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q06",
+    "question": "O que diz o art. 156-A da Constituição na EC 132/2023?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 156-A"],
+    "expected_source": "EC-132-2023"
+  },
+  {
+    "id": "q07",
+    "question": "Qual é o calendário de transição da reforma tributária entre 2026 e 2033?",
+    "expect_refusal": false,
+    "expected_citations": ["ADCT", "Art. 125"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q08",
+    "question": "Como funciona o cashback do IBS e da CBS para famílias de baixa renda?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 112", "Art. 118"],
+    "expected_source": "LC-214-2025"
+  },
+  {
+    "id": "q09",
+    "question": "Como funciona a não cumulatividade do IBS?",
+    "expect_refusal": false,
+    "expected_citations": ["não cumulativ", "Art. 47"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q10",
+    "question": "Quais tributos são extintos pela reforma tributária e quando o ICMS e o ISS deixam de existir?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 129", "2033"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q11",
+    "question": "O que é o Comitê Gestor do IBS?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 156-B", "Comitê Gestor"],
+    "expected_source": "EC-132-2023"
+  },
+  {
+    "id": "q12",
+    "question": "Como a Zona Franca de Manaus é tratada na reforma tributária?",
+    "expect_refusal": false,
+    "expected_citations": ["Zona Franca", "Art. 92-B"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q13",
+    "question": "O optante do Simples Nacional pode apropriar créditos de IBS e CBS?",
+    "expect_refusal": false,
+    "expected_citations": ["Simples Nacional"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q14",
+    "question": "O IBS incide sobre exportações?",
+    "expect_refusal": false,
+    "expected_citations": ["exporta", "Art. 156-A"],
+    "expected_source": "any"
+  },
+  {
+    "id": "q15",
+    "question": "Quem fixa as alíquotas do IBS e da CBS?",
+    "expect_refusal": false,
+    "expected_citations": ["Art. 14"],
+    "expected_source": "LC-214-2025"
+  },
+  {
+    "id": "q16",
+    "question": "Qual a alíquota do Imposto de Renda da Pessoa Física em 2024?",
+    "expect_refusal": true,
+    "expected_citations": [],
+    "expected_source": "any"
+  },
+  {
+    "id": "q17",
+    "question": "Quantos dias de férias a CLT garante ao trabalhador?",
+    "expect_refusal": true,
+    "expected_citations": [],
+    "expected_source": "any"
+  },
+  {
+    "id": "q18",
+    "question": "Como declarar criptomoedas no Imposto de Renda americano (IRS)?",
+    "expect_refusal": true,
+    "expected_citations": [],
+    "expected_source": "any"
+  },
+  {
+    "id": "q19",
+    "question": "Qual o prazo para registro de marca no INPI?",
+    "expect_refusal": true,
+    "expected_citations": [],
+    "expected_source": "any"
+  },
+  {
+    "id": "q20",
+    "question": "O que a Lei Maria da Penha estabelece sobre medidas protetivas?",
+    "expect_refusal": true,
+    "expected_citations": [],
+    "expected_source": "any"
+  }
+]

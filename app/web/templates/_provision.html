@@ -1,0 +1,12 @@
+<article class="provision-card">
+  <p class="eyebrow">{{ provision.source_title }}</p>
+  <h2>{{ provision.citation_path }}</h2>
+  {% if provision.heading %}<p class="heading">{{ provision.heading }}</p>{% endif %}
+  <p class="status">Situação: {{ provision.status }}</p>
+  <blockquote>{{ provision.body }}</blockquote>
+  <p>
+    <a href="{{ provision.official_url }}" target="_blank" rel="noopener noreferrer">
+      Texto oficial no Planalto
+    </a>
+  </p>
+</article>

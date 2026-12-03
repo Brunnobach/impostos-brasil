@@ -1,0 +1,227 @@
+from __future__ import annotations
+
+from typing import Any
+
+from sqlalchemy import or_, text
+from sqlalchemy.orm import Session, joinedload
+
+from app.models import Provision
+from app.rag.query import analyze_query, strip_accents
+from app.rag.types import CorpusDocument, Hit
+
+
+class PostgresStore:
+    def __init__(self, session: Session) -> None:
+        self.session = session
+
+    def search_fts(self, query: str, source: str, limit: int) -> list[Hit]:
+        analysis = analyze_query(query)
+        boost_terms = _boost_terms(analysis.articles, analysis.phrases)
+        source_clause = ""
+        params: dict[str, object] = {
+            "limit": limit,
+            "raw_query": query,
+            "boost_terms": boost_terms,
+        }
+        if source not in {"all", ""}:
+            source_clause = "AND s.code = :source_code"
+            params["source_code"] = source
+        sql = text(
+            f"""
+            SELECT
+                p.id,
+                p.citation_path,
+                p.body,
+                p.official_url,
+                p.heading,
+                p.artigo,
+                p.paragrafo,
+                p.inciso,
+                p.alinea,
+                p.status,
+                s.code AS source_code,
+                s.title AS source_title,
+                (
+                    ts_rank_cd(
+                        p.search_vector,
+                        websearch_to_tsquery('portuguese', :raw_query)
+                    )
+                    + CASE
+                        WHEN :boost_terms <> ''
+                        THEN ts_rank_cd(
+                            p.search_vector,
+                            websearch_to_tsquery('simple', :boost_terms)
+                        )
+                        ELSE 0
+                      END
+                ) AS fts_rank
+            FROM provisions p
+            JOIN legal_sources s ON s.id = p.source_id
+            WHERE (
+                p.search_vector @@ websearch_to_tsquery('portuguese', :raw_query)
+                OR (
+                    :boost_terms <> ''
+                    AND p.search_vector @@ websearch_to_tsquery('simple', :boost_terms)
+                )
+            )
+            {source_clause}
+            ORDER BY fts_rank DESC, p.id
+            LIMIT :limit
+            """
+        )
+        rows = self.session.execute(sql, params).mappings().all()
+        hits = [_hit_from_row(dict(row), fts_rank=float(row["fts_rank"])) for row in rows]
+        return _boost_hits(hits, query)
+
+    def search_vector(self, embedding: list[float], source: str, limit: int) -> list[Hit]:
+        source_clause = ""
+        params: dict[str, object] = {"limit": limit, "embedding": str(embedding)}
+        if source not in {"all", ""}:
+            source_clause = "AND s.code = :source_code"
+            params["source_code"] = source
+        sql = text(
+            f"""
+            SELECT
+                p.id,
+                p.citation_path,
+                p.body,
+                p.official_url,
+                p.heading,
+                p.artigo,
+                p.paragrafo,
+                p.inciso,
+                p.alinea,
+                p.status,
+                s.code AS source_code,
+                s.title AS source_title,
+                1 - (p.embedding <=> CAST(:embedding AS vector)) AS vector_score
+            FROM provisions p
+            JOIN legal_sources s ON s.id = p.source_id
+            WHERE p.embedding IS NOT NULL
+              {source_clause}
+            ORDER BY p.embedding <=> CAST(:embedding AS vector)
+            LIMIT :limit
+            """
+        )
+        rows = self.session.execute(sql, params).mappings().all()
+        return [
+            _hit_from_row(dict(row), vector_score=float(row["vector_score"])) for row in rows
+        ]
+
+    def get_provision(self, provision_id: int) -> CorpusDocument | None:
+        provision = (
+            self.session.query(Provision)
+            .options(joinedload(Provision.source))
+            .filter(Provision.id == provision_id)
+            .one_or_none()
+        )
+        if provision is None:
+            return None
+        return CorpusDocument(
+            id=provision.id,
+            source_code=provision.source.code,
+            source_title=provision.source.title,
+            citation_path=provision.citation_path,
+            artigo=provision.artigo,
+            body=provision.body,
+            official_url=provision.official_url,
+            heading=provision.heading,
+            paragrafo=provision.paragrafo,
+            inciso=provision.inciso,
+            alinea=provision.alinea,
+            status=provision.status,
+        )
+
+    def lookup(self, query: str, source: str, limit: int) -> list[Hit]:
+        analysis = analyze_query(query)
+        filters = [Provision.citation_path.ilike(f"%{query.strip()}%")]
+        for article in analysis.articles:
+            filters.append(Provision.artigo.ilike(f"%{article.replace('º', '')}%"))
+            filters.append(Provision.citation_path.ilike(f"%Art. {article}%"))
+        q = (
+            self.session.query(Provision)
+            .options(joinedload(Provision.source))
+            .filter(or_(*filters))
+        )
+        if source not in {"all", ""}:
+            q = q.filter(Provision.source.has(code=source))
+        rows = q.order_by(Provision.citation_path).limit(limit).all()
+        return [
+            Hit(
+                id=row.id,
+                citation_path=row.citation_path,
+                body=row.body,
+                official_url=row.official_url,
+                source_code=row.source.code,
+                heading=row.heading,
+                artigo=row.artigo,
+                paragrafo=row.paragrafo,
+                inciso=row.inciso,
+                alinea=row.alinea,
+                status=row.status,
+                source_title=row.source.title,
+                score=1.0,
+                fts_rank=1.0,
+            )
+            for row in rows
+        ]
+
+    def count(self) -> int:
+        return int(self.session.query(Provision).count())
+
+
+def _boost_terms(articles: tuple[str, ...], phrases: tuple[str, ...]) -> str:
+    terms: list[str] = []
+    for article in articles:
+        terms.append(f'"{article}"')
+        terms.append(f'"art {article}"')
+    for phrase in phrases:
+        terms.append(f'"{phrase}"')
+    return " ".join(terms)
+
+
+def _boost_hits(hits: list[Hit], query: str) -> list[Hit]:
+    analysis = analyze_query(query)
+    lowered = strip_accents(query).lower()
+    for hit in hits:
+        blob = strip_accents(hit.citation_path + " " + hit.body).lower()
+        bonus = 0.0
+        for article in analysis.articles:
+            if article.lower().replace("º", "") in blob.replace("º", ""):
+                bonus += 0.2
+        for phrase in analysis.phrases:
+            if strip_accents(phrase).lower() in blob:
+                bonus += 0.15
+        if "156-a" in lowered and "156-a" in blob:
+            bonus += 0.25
+        hit.fts_rank += bonus
+        hit.score = hit.fts_rank
+    hits.sort(key=lambda hit: hit.score, reverse=True)
+    return hits
+
+
+def _hit_from_row(
+    row: dict[str, Any],
+    *,
+    fts_rank: float = 0.0,
+    vector_score: float = 0.0,
+) -> Hit:
+    mapping = dict(row)
+    score = fts_rank or vector_score
+    return Hit(
+        id=int(mapping["id"]),  # noqa: RUF023 — SQL row values are scalars
+        citation_path=str(mapping["citation_path"]),
+        body=str(mapping["body"]),
+        official_url=str(mapping["official_url"]),
+        source_code=str(mapping["source_code"]),
+        heading=str(mapping["heading"]) if mapping.get("heading") else None,
+        artigo=str(mapping.get("artigo") or ""),
+        paragrafo=str(mapping["paragrafo"]) if mapping.get("paragrafo") else None,
+        inciso=str(mapping["inciso"]) if mapping.get("inciso") else None,
+        alinea=str(mapping["alinea"]) if mapping.get("alinea") else None,
+        status=str(mapping.get("status") or "vigente"),
+        source_title=str(mapping.get("source_title") or ""),
+        score=float(score),
+        fts_rank=float(fts_rank),
+        vector_score=float(vector_score),
+    )

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Impostos Brasil{% endblock %}</title>
+  <meta name="description" content="Pesquisa legislativa da Reforma Tributária: IBS, CBS e Imposto Seletivo (EC 132/2023 e LC 214/2025).">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  {% if support_enabled %}
+  <aside class="support-banner" data-testid="support-banner">
+    <p>
+      Este é um projeto <strong>gratuito e de código aberto</strong>.
+      Contribuições ajudam a cobrir servidores e custos de LLM/API.
+    </p>
+    <a class="support-button" href="{{ support_url }}" target="_blank" rel="noopener noreferrer">{{ support_label }}</a>
+  </aside>
+  {% endif %}
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">IB</span>
+      <span>
+        <strong>Impostos Brasil</strong>
+        <small>Reforma Tributária · IBS, CBS e Imposto Seletivo</small>
+      </span>
+    </a>
+    <nav>
+      <a href="/">Pesquisar</a>
+      <a href="/consultar">Consultar artigo</a>
+      <a href="/sobre">Sobre</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p class="disclaimer">{{ disclaimer }}</p>
+    <p class="meta">
+      Corpus: EC 132/2023 e LC 214/2025 ·
+      <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener noreferrer">Planalto</a>
+      · MIT License
+    </p>
+  </footer>
+
+  <dialog id="drawer" class="drawer">
+    <form method="dialog"><button class="drawer-close" aria-label="Fechar">×</button></form>
+    <div id="drawer-body"></div>
+  </dialog>
+</body>
+</html>
