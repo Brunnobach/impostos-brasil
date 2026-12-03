@@ -4,10 +4,19 @@
   {% else %}
   <div class="answer-body">{{ result | render_answer }}</div>
   <section class="citations">
-    <h2>Dispositivos recuperados</h2>
+    <h2>Fontes recuperadas</h2>
     <ol>
       {% for cite in result.citations %}
       <li>
+        {% if cite.kind == "tax_rate" %}
+        <a class="cite-row" href="{{ cite.official_url|safe_url }}" target="_blank" rel="noopener noreferrer">
+          <span class="cite-index">[{{ cite.index }}]</span>
+          <span>
+            <strong>{{ cite.citation_path }}</strong>
+            <small>{{ cite.excerpt }}</small>
+          </span>
+        </a>
+        {% else %}
         <button type="button" class="cite-row"
                 hx-get="/dispositivo/{{ cite.id }}"
                 hx-target="#drawer-body"
@@ -19,6 +28,7 @@
             <small>{{ cite.excerpt }}</small>
           </span>
         </button>
+        {% endif %}
       </li>
       {% endfor %}
     </ol>

@@ -394,3 +394,17 @@ button.cite {
   .header-actions { width: 100%; }
   nav { flex-wrap: wrap; }
 }
+
+/* Respostas formatadas (streaming): parágrafos, listas, tabela TL;DR e links de fontes */
+a.cite-row { text-decoration: none; color: inherit; display: flex; }
+.answer-body p { margin: 0 0 0.9em; line-height: 1.35; }
+.answer-body ul { margin: 0 0 0.9em; padding-left: 1.3em; }
+.answer-body li { margin: 0 0 0.45em; line-height: 1.35; }
+.answer-body strong { color: var(--ink); }
+.answer-body h3 { font-size: 1.05rem; margin: 1.1em 0 0.5em; line-height: 1.2; }
+.table-wrap { overflow-x: auto; margin: 0.4em 0 1em; }
+.answer-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; line-height: 1.25; }
+.answer-table th, .answer-table td { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.answer-table th { background: var(--surface-raised); }
+.answer-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-raised) 50%, transparent); }
+@media (max-width: 640px) { .answer-table { font-size: 0.82rem; } }

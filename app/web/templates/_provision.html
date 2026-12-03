@@ -5,7 +5,7 @@
   <p class="status">Situação: {{ provision.status }}</p>
   <blockquote>{{ provision.body }}</blockquote>
   <p>
-    <a href="{{ provision.official_url }}" target="_blank" rel="noopener noreferrer">
+    <a href="{{ provision.official_url|safe_url }}" target="_blank" rel="noopener noreferrer">
       Texto oficial no Planalto
     </a>
   </p>

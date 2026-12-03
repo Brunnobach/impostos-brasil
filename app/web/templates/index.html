@@ -13,7 +13,7 @@
 <form class="search-form" method="post" action="/"
       hx-post="/ask" hx-target="#resultado" hx-swap="innerHTML" hx-indicator="#spinner">
   <label for="question">Pergunta</label>
-  <textarea id="question" name="question" rows="3" required minlength="3" maxlength="2000"
+  <textarea id="question" name="question" rows="3" required minlength="3" maxlength="600"
             placeholder="Ex.: O que é o split payment na LC 214/2025?"
             onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();this.form.requestSubmit();}">{{ question }}</textarea>
 
@@ -36,9 +36,10 @@
   {% endfor %}
 </ul>
 
-<div id="resultado">
+<div id="resultado" aria-live="polite">
   {% if result %}
     {% include "_answer.html" %}
   {% endif %}
 </div>
+<script src="/static/stream.js" defer></script>
 {% endblock %}
