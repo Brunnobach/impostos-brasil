@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_api_key: str = ""
     llm_model: str = ""
-    llm_timeout_seconds: float = 60.0
+    llm_timeout_seconds: float = 300.0
 
     embedding_provider: EmbeddingProvider = "fake"
     embedding_base_url: str = ""

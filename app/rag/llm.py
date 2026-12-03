@@ -92,11 +92,16 @@ class OpenAICompatibleLLM:
         payload = {
             "model": self.model,
             "temperature": 0.1,
+            "max_tokens": 700,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": user},
             ],
         }
+        # The host Ollama service uses a 65k context by default, which is
+        # far too slow on CPU. Cap context only for the local Ollama endpoint.
+        if ":11434" in self.base_url:
+            payload["options"] = {"num_ctx": 8192, "num_predict": 700}
         with httpx.Client(timeout=self.timeout) as client:
             response = client.post(
                 f"{self.base_url}/chat/completions",

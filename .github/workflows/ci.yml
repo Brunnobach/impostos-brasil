@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "cursor/**"]
   pull_request:
 
 jobs:
@@ -32,6 +32,10 @@ jobs:
       INTEGRATION_DATABASE_URL: postgresql+psycopg://impostos:impostos@localhost:5432/impostos
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Checkout the PR head (or push SHA) instead of the ephemeral
+          # pull/<id>/merge ref, which is not always advertised yet.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

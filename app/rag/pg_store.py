@@ -6,7 +6,7 @@ from sqlalchemy import or_, text
 from sqlalchemy.orm import Session, joinedload
 
 from app.models import Provision
-from app.rag.query import analyze_query, strip_accents
+from app.rag.query import analyze_query, strip_accents, tokenize
 from app.rag.types import CorpusDocument, Hit
 
 
@@ -70,6 +70,39 @@ class PostgresStore:
             """
         )
         rows = self.session.execute(sql, params).mappings().all()
+        if not rows:
+            or_query = _fallback_or_query(query)
+            if or_query:
+                params = dict(params)
+                params["or_query"] = or_query
+                sql = text(
+                    f"""
+                    SELECT
+                        p.id,
+                        p.citation_path,
+                        p.body,
+                        p.official_url,
+                        p.heading,
+                        p.artigo,
+                        p.paragrafo,
+                        p.inciso,
+                        p.alinea,
+                        p.status,
+                        s.code AS source_code,
+                        s.title AS source_title,
+                        ts_rank_cd(
+                            p.search_vector,
+                            to_tsquery('portuguese', :or_query)
+                        ) AS fts_rank
+                    FROM provisions p
+                    JOIN legal_sources s ON s.id = p.source_id
+                    WHERE p.search_vector @@ to_tsquery('portuguese', :or_query)
+                    {source_clause}
+                    ORDER BY fts_rank DESC, p.id
+                    LIMIT :limit
+                    """
+                )
+                rows = self.session.execute(sql, params).mappings().all()
         hits = [_hit_from_row(dict(row), fts_rank=float(row["fts_rank"])) for row in rows]
         return _boost_hits(hits, query)
 
@@ -168,6 +201,24 @@ class PostgresStore:
 
     def count(self) -> int:
         return int(self.session.query(Provision).count())
+
+
+
+def _fallback_or_query(query: str) -> str:
+    """Looser OR query when websearch AND-of-all-terms matches nothing."""
+    stop = {
+        "que", "qual", "para", "com", "uma", "uns", "das", "dos",
+        "pelo", "pela", "como", "sobre", "segundo", "segund", "entre",
+        "esta", "este", "isto", "isso", "pela", "pelo",
+    }
+    terms: list[str] = []
+    seen: set[str] = set()
+    for tok in tokenize(query):
+        if len(tok) < 3 or tok in stop or tok in seen:
+            continue
+        seen.add(tok)
+        terms.append(tok)
+    return " | ".join(terms)
 
 
 def _boost_terms(articles: tuple[str, ...], phrases: tuple[str, ...]) -> str:

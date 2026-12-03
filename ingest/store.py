@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from sqlalchemy import func, select, text, update
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -92,21 +92,20 @@ def persist_corpus(session: Session, parsed: ParsedCorpus) -> int:
 
 
 def _refresh_search_vectors(session: Session, source_id: int) -> None:
+    # Postgres setweight(tsvector, "char") does not accept VARCHAR binds
+    # emitted by SQLAlchemy for Python string literals "A"/"B"/"C".
     session.execute(
-        update(Provision)
-        .where(Provision.source_id == source_id)
-        .values(
-            search_vector=func.setweight(
-                func.to_tsvector("portuguese", Provision.citation_path), "A"
-            )
-            .op("||")(
-                func.setweight(
-                    func.to_tsvector("portuguese", func.coalesce(Provision.heading, "")),
-                    "B",
-                )
-            )
-            .op("||")(func.setweight(func.to_tsvector("portuguese", Provision.body), "C"))
-        )
+        text(
+            """
+            UPDATE provisions
+            SET search_vector =
+                setweight(to_tsvector('portuguese', citation_path), 'A') ||
+                setweight(to_tsvector('portuguese', coalesce(heading, '')), 'B') ||
+                setweight(to_tsvector('portuguese', body), 'C')
+            WHERE source_id = :source_id
+            """
+        ),
+        {"source_id": source_id},
     )
 
 
