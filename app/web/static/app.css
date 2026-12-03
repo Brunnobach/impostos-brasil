@@ -94,8 +94,8 @@ code {
   font-size: 0.92rem;
 }
 .support-banner p { margin: 0; max-width: 70ch; }
-.support-banner a { color: inherit; }
-.support-button {
+.support-banner a:not(.support-button) { color: inherit; }
+.support-banner .support-button {
   flex-shrink: 0;
   background: var(--banner-cta-bg);
   color: var(--banner-cta-fg);
@@ -104,7 +104,11 @@ code {
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
 }
-.support-button:hover { filter: brightness(0.96); }
+.support-banner .support-button:hover {
+  filter: none;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
 
 .site-header, main, .site-footer {
   width: min(920px, calc(100% - 2rem));
