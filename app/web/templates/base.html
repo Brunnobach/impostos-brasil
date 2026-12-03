@@ -5,6 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Impostos Brasil{% endblock %}</title>
   <meta name="description" content="Pesquisa legislativa da Reforma Tributária: IBS, CBS e Imposto Seletivo (EC 132/2023 e LC 214/2025).">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/app.css">
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
 </head>
@@ -27,12 +43,17 @@
         <small>Reforma Tributária · IBS, CBS e Imposto Seletivo</small>
       </span>
     </a>
-    <nav>
-      <a href="/">Pesquisar</a>
-      <a href="/consultar">Consultar artigo</a>
-      <a href="/sobre">Sobre</a>
-      <a href="/docs">API</a>
-    </nav>
+    <div class="header-actions">
+      <nav>
+        <a href="/">Pesquisar</a>
+        <a href="/consultar">Consultar artigo</a>
+        <a href="/sobre">Sobre</a>
+        <a href="/docs">API</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro ou escuro">
+        <span class="theme-label"></span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -52,5 +73,35 @@
     <form method="dialog"><button class="drawer-close" aria-label="Fechar">×</button></form>
     <div id="drawer-body"></div>
   </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById("theme-toggle");
+      if (!button) return;
+
+      function currentTheme() {
+        return root.dataset.theme === "light" ? "light" : "dark";
+      }
+
+      function syncToggle() {
+        var theme = currentTheme();
+        var isDark = theme === "dark";
+        button.setAttribute("aria-pressed", isDark ? "true" : "false");
+        button.querySelector(".theme-label").textContent = isDark ? "Modo claro" : "Modo escuro";
+      }
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+        syncToggle();
+      }
+
+      syncToggle();
+      button.addEventListener("click", function () {
+        setTheme(currentTheme() === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -14,7 +14,8 @@
       hx-post="/ask" hx-target="#resultado" hx-swap="innerHTML" hx-indicator="#spinner">
   <label for="question">Pergunta</label>
   <textarea id="question" name="question" rows="3" required minlength="3" maxlength="2000"
-            placeholder="Ex.: O que é o split payment na LC 214/2025?">{{ question }}</textarea>
+            placeholder="Ex.: O que é o split payment na LC 214/2025?"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();this.form.requestSubmit();}">{{ question }}</textarea>
 
   <fieldset class="source-filter">
     <legend>Filtrar norma</legend>
