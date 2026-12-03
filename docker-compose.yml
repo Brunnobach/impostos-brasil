@@ -1,0 +1,50 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: impostos
+      POSTGRES_PASSWORD: impostos
+      POSTGRES_DB: impostos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U impostos -d impostos"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - impostos-net
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8091}:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://impostos:impostos@db:5432/impostos
+      HOST: 0.0.0.0
+      PORT: "8000"
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-256}
+      AUTO_INGEST: "true"
+      SKIP_DB_INIT: "false"
+      SUPPORT_URL: ${SUPPORT_URL:-}
+      SUPPORT_LABEL: ${SUPPORT_LABEL:-Apoie o projeto}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - impostos-net
+
+networks:
+  impostos-net:
+    driver: bridge
+
+volumes:
+  pgdata:

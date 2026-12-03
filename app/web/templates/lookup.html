@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Consultar artigo · Impostos Brasil{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Consulta direta</p>
+  <h1>Localize o artigo, parágrafo ou inciso.</h1>
+  <p class="lede">Busca pela path de citação, como <code>Art. 31</code> ou <code>156-A</code>.</p>
+</section>
+
+<form class="search-form" method="get" action="/consultar">
+  <label for="q">Citação ou número do artigo</label>
+  <input id="q" name="q" value="{{ lookup_q }}" required minlength="2" placeholder="Ex.: Art. 4º, § 1º">
+  <fieldset class="source-filter">
+    <legend>Filtrar norma</legend>
+    <label><input type="radio" name="source" value="all" {% if source == "all" %}checked{% endif %}> Todos</label>
+    <label><input type="radio" name="source" value="EC-132-2023" {% if source == "EC-132-2023" %}checked{% endif %}> EC 132/2023</label>
+    <label><input type="radio" name="source" value="LC-214-2025" {% if source == "LC-214-2025" %}checked{% endif %}> LC 214/2025</label>
+  </fieldset>
+  <button type="submit" class="primary">Consultar</button>
+</form>
+
+{% if lookup_q %}
+<section class="answer-panel">
+  <h2>{{ hits|length }} dispositivo(s)</h2>
+  {% if not hits %}
+  <p>Nenhum dispositivo encontrado para “{{ lookup_q }}”.</p>
+  {% endif %}
+  <ol class="lookup-list">
+    {% for hit in hits %}
+    <li>
+      <button type="button" class="cite-row"
+              hx-get="/dispositivo/{{ hit.id }}"
+              hx-target="#drawer-body"
+              hx-swap="innerHTML"
+              onclick="document.getElementById('drawer').showModal()">
+        <span>
+          <strong>{{ hit.citation_path }}</strong>
+          <small>{{ hit.body[:240] }}{% if hit.body|length > 240 %}…{% endif %}</small>
+        </span>
+      </button>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}
