@@ -139,9 +139,7 @@ class PostgresStore:
             """
         )
         rows = self.session.execute(sql, params).mappings().all()
-        return [
-            _hit_from_row(dict(row), vector_score=float(row["vector_score"])) for row in rows
-        ]
+        return [_hit_from_row(dict(row), vector_score=float(row["vector_score"])) for row in rows]
 
     def get_provision(self, provision_id: int) -> CorpusDocument | None:
         provision = (
@@ -201,7 +199,6 @@ class PostgresStore:
             for row in rows
         ]
 
-
     def fetch_defining_provisions(self, source: str = "LC-214-2025") -> list[Hit]:
         """Return LC 214/2025 Art. 1º (and caput of Art. 4º) by exact citation, not loose LIKE."""
         params: dict[str, object] = {}
@@ -237,10 +234,100 @@ class PostgresStore:
         rows = self.session.execute(sql, params).mappings().all()
         return [_hit_from_row(dict(row), fts_rank=0.5, vector_score=0.0) for row in rows]
 
+    # ------------------------------------------------------------------
+    # tax_rates (alíquotas vigentes federais, estaduais e municipais)
+    # ------------------------------------------------------------------
+    _TAX_COLS = (
+        "t.id, t.sphere, t.uf, t.municipality, t.tax_code, t.tax_name, "
+        "t.category_or_bracket, t.rate_text, t.rate_numeric, t.legal_basis, "
+        "t.source_url, t.effective_date, t.notes"
+    )
+
+    @staticmethod
+    def _tax_scope(uf: str | None, municipality: str | None) -> tuple[str, dict[str, object]]:
+        clause = (
+            "(t.sphere = 'federal' "
+            "OR (t.sphere = 'state' AND t.uf = :uf) "
+            "OR (t.sphere = 'municipal' AND t.municipality IS NULL) "
+            "OR (t.sphere = 'municipal' AND t.uf = :uf AND t.municipality = :mun))"
+        )
+        return clause, {"uf": uf, "mun": municipality}
+
+    def tax_municipalities(self) -> list[tuple[str, str]]:
+        try:
+            rows = self.session.execute(
+                text(
+                    "SELECT DISTINCT municipality, uf FROM tax_rates WHERE municipality IS NOT NULL"
+                )
+            ).all()
+        except Exception:  # noqa: BLE001 - tabela pode não existir em bancos antigos
+            self.session.rollback()
+            return []
+        return [(str(r[0]), str(r[1]).strip()) for r in rows]
+
+    def search_tax_fts(
+        self, query: str, uf: str | None, municipality: str | None, limit: int
+    ) -> list[dict[str, Any]]:
+        or_query = _fallback_or_query(query)
+        if not or_query:
+            return []
+        scope, params = self._tax_scope(uf, municipality)
+        params.update({"or_query": or_query, "limit": limit})
+        sql = text(
+            f"""
+            SELECT {self._TAX_COLS},
+                   ts_rank_cd(t.tsv, to_tsquery('portuguese', :or_query)) AS fts_rank
+            FROM tax_rates t
+            WHERE t.tsv @@ to_tsquery('portuguese', :or_query) AND {scope}
+            ORDER BY fts_rank DESC, t.id
+            LIMIT :limit
+            """
+        )
+        return [dict(r) for r in self.session.execute(sql, params).mappings().all()]
+
+    def search_tax_vector(
+        self, embedding: list[float], uf: str | None, municipality: str | None, limit: int
+    ) -> list[dict[str, Any]]:
+        scope, params = self._tax_scope(uf, municipality)
+        params.update({"embedding": str(embedding), "limit": limit})
+        sql = text(
+            f"""
+            SELECT {self._TAX_COLS},
+                   1 - (t.embedding <=> CAST(:embedding AS vector)) AS vector_score
+            FROM tax_rates t
+            WHERE t.embedding IS NOT NULL AND {scope}
+            ORDER BY t.embedding <=> CAST(:embedding AS vector)
+            LIMIT :limit
+            """
+        )
+        return [dict(r) for r in self.session.execute(sql, params).mappings().all()]
+
+    def tax_rows_by_patterns(
+        self,
+        patterns: list[tuple[str, str]],
+        uf: str | None,
+        municipality: str | None,
+    ) -> list[dict[str, Any]]:
+        """Fetch rows by (tax_code, category ILIKE pattern) inside the UF/município scope."""
+        scope, base = self._tax_scope(uf, municipality)
+        out: list[dict[str, Any]] = []
+        for index, (code, pattern) in enumerate(patterns):
+            params = dict(base)
+            params.update({"code": code, "pat": pattern})
+            sql = text(
+                f"""
+                SELECT {self._TAX_COLS}
+                FROM tax_rates t
+                WHERE t.tax_code = :code AND t.category_or_bracket ILIKE :pat AND {scope}
+                ORDER BY t.id
+                """
+            )
+            out.extend(dict(r) for r in self.session.execute(sql, params).mappings().all())
+            _ = index
+        return out
+
     def count(self) -> int:
         return int(self.session.query(Provision).count())
-
-
 
 
 def _merge_fts_rows(
@@ -269,9 +356,27 @@ def _merge_fts_rows(
 def _fallback_or_query(query: str) -> str:
     """Looser OR query when websearch AND-of-all-terms matches nothing."""
     stop = {
-        "que", "qual", "para", "com", "uma", "uns", "das", "dos",
-        "pelo", "pela", "como", "sobre", "segundo", "segund", "entre",
-        "esta", "este", "isto", "isso", "pela", "pelo",
+        "que",
+        "qual",
+        "para",
+        "com",
+        "uma",
+        "uns",
+        "das",
+        "dos",
+        "pelo",
+        "pela",
+        "como",
+        "sobre",
+        "segundo",
+        "segund",
+        "entre",
+        "esta",
+        "este",
+        "isto",
+        "isso",
+        "pela",
+        "pelo",
     }
     terms: list[str] = []
     seen: set[str] = set()

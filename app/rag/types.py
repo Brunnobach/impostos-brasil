@@ -21,6 +21,7 @@ class Hit:
     score: float = 0.0
     fts_rank: float = 0.0
     vector_score: float = 0.0
+    kind: str = "provision"
 
 
 @dataclass
@@ -29,6 +30,7 @@ class RetrievalResult:
     mode: str
     confidence: float
     analysis_out_of_scope: bool = False
+    fast_ok: bool = True
 
 
 @dataclass

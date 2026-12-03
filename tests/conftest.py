@@ -18,6 +18,15 @@ from app.deps import QueryService, get_query_service, memory_store
 from app.main import create_app
 
 
+@pytest.fixture(autouse=True)
+def _reset_rate_limits():
+    from app.guard import general_limiter, llm_gate
+
+    general_limiter.reset()
+    llm_gate.limiter.reset()
+    yield
+
+
 @pytest.fixture
 def settings():
     reset_settings_cache()

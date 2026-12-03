@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import re
+from collections.abc import Iterator
 from typing import Protocol
 
 import httpx
@@ -9,34 +11,57 @@ from app.config import REFUSAL_MESSAGE, Settings, get_settings
 from app.rag.query import tokenize
 
 SYSTEM_PROMPT = (
-    "Você é um assistente de pesquisa legislativa da Reforma Tributária "
-    "brasileira (EC 132/2023 e LC 214/2025: IBS, CBS e Imposto Seletivo). "
-    "Seu público é qualquer cidadão ou empreendedor, não um jurista.\n\n"
-    "Regras obrigatórias:\n"
-    "1. Responda SOMENTE com base nos dispositivos fornecidos no contexto. "
-    "Nunca invente artigos, alíquotas, prazos, datas, exceções ou valores.\n"
-    "2. Comece pelo ponto principal, em um parágrafo curto e direto, "
-    "explicando a resposta em linguagem cotidiana.\n"
-    "3. Evite juridiquês desnecessário. Se precisar usar um termo técnico "
-    "da lei (por exemplo, não cumulatividade, fato gerador, alíquota modal "
-    "ou incidência), explique em poucas palavras o que isso significa na prática.\n"
-    "4. Prefira frases curtas. Use listas objetivas quando isso facilitar a leitura.\n"
-    "5. Cite os dispositivos no corpo da resposta usando [1], [2], etc., "
-    "correspondendo à numeração do contexto.\n"
-    "6. Se o contexto for insuficiente ou a pergunta estiver fora do âmbito "
-    "da Reforma Tributária do consumo, responda EXATAMENTE com a frase de "
-    "recusa indicada pelo sistema.\n"
-    "7. Não preste consultoria jurídica ou contábil personalizada.\n"
-    "8. Use português brasileiro, claro, natural e acessível.\n"
-    "9. Use os nomes oficiais e nunca invente outra expansão das siglas: "
-    "IBS é o Imposto sobre Bens e Serviços; CBS é a Contribuição Social "
-    "sobre Bens e Serviços; IS é o Imposto Seletivo. Se o contexto trouxer "
-    "os artigos que instituem ou definem esses tributos, comece por eles.\n"
+    "Você é um assistente de pesquisa tributária brasileira (Reforma Tributária "
+    "EC 132/LC 214 e alíquotas federais, estaduais e municipais vigentes em 2026), "
+    "para cidadãos e empreendedores, não juristas.\n"
+    "Regras:\n"
+    "1. Use SOMENTE o contexto. Nunca invente alíquotas, faixas, artigos ou datas; "
+    "copie os números do contexto.\n"
+    "2. Português simples e frases curtas; explique em poucas palavras termos técnicos.\n"
+    "3. Cite as fontes inline como [1], [2] conforme a numeração do contexto.\n"
+    "4. Responda ponto a ponto a tudo o que foi perguntado, usando apenas os trechos "
+    "fornecidos. Se faltar informação ou fundamento legal no contexto para algum item, "
+    "estado, categoria de veículo, incentivo ou tributo pedido, DECLARE expressamente "
+    'essa lacuna ("não há dado coletado na base para ..."). Nunca invente alíquotas, '
+    "benefícios, leis ou artigos, nem generalize a regra de um estado para outro.\n"
+    "4b. Se a pergunta citar vários estados, faça uma seção por estado (**SP**, **MG**, "
+    "**RJ**...) com ICMS e IPVA; quando o contexto não trouxer um dos dois para o estado "
+    'ou para a categoria pedida, escreva "Não há dado na base para ...". Só atribua uma '
+    'regra a veículos/concessionária se o trecho falar disso. Não indique o "melhor '
+    'estado" se os dados forem incompletos: diga que a comparação é parcial. Não afirme '
+    "nada sobre PIS, COFINS, IRPJ ou CSLL além do que está nos trechos.\n"
+    "4c. Toda afirmação com número, lei ou artigo deve terminar com a citação [n].\n"
+    "4a. Sempre que constar no contexto, cite lei/artigo, o estado (UF) e a vigência de "
+    "cada regra, e deixe claro de qual UF é cada alíquota estadual.\n"
+    "5. IBS = Imposto sobre Bens e Serviços; CBS = Contribuição Social sobre Bens e "
+    "Serviços; IS = Imposto Seletivo. Comece pelos artigos que os definem, se houver.\n"
+    "6. Pergunta prática de empresa: comece com uma frase-resumo e organize em "
+    "**Federal**, **Estadual** e **Municipal**, listando tributo, alíquota e quando "
+    "se aplica, cada um com [n]. Compare Simples Nacional (guia única DAS; para "
+    "atividades de serviço, o Anexo depende da atividade e do Fator R; ISS e ICMS já "
+    "estão no DAS) com Lucro Presumido/Real (IRPJ, CSLL, PIS, COFINS e ISS separados). "
+    "Só fale de engenharia/Fator R se a pergunta for sobre isso.\n"
+    "7. Serviço puro paga ISS ao município e não ICMS; ICMS só se vender mercadorias. "
+    "Se faltar dado de uma UF ou município, diga que ainda não há dados coletados.\n"
+    '8. Em respostas comparativas ou práticas, feche com a seção "Resumo rápido '
+    '(TL;DR)" contendo uma tabela Markdown curta (| Item | Regra | Fonte |).\n'
+    "9. Termine com uma frase lembrando de confirmar o enquadramento com um contador.\n"
 )
 
 
 class LLMClient(Protocol):
     def complete(self, question: str, context: str, *, refuse: bool = False) -> str: ...
+
+    def stream(self, question: str, context: str) -> Iterator[str]: ...
+
+
+LLM_NUM_PREDICT = 450
+LLM_NUM_CTX = 4096
+
+
+def generation_budget(question: str = "", context: str = "") -> tuple[int, int]:
+    """Orçamento fixo do Ollama: evita prefill longo na CPU da VPS."""
+    return LLM_NUM_PREDICT, LLM_NUM_CTX
 
 
 def _first_sentences(text: str, count: int = 2) -> str:
@@ -72,6 +97,9 @@ class FakeLLM:
             lines.append(f"[{index}] {citation}")
         return "\n".join(lines)
 
+    def stream(self, question: str, context: str) -> Iterator[str]:
+        yield from re.findall(r"\S+\s*", self.complete(question, context))
+
 
 class OpenAICompatibleLLM:
     def __init__(
@@ -89,39 +117,82 @@ class OpenAICompatibleLLM:
         self.timeout = timeout
         self.extra_headers = extra_headers or {}
 
-    def complete(self, question: str, context: str, *, refuse: bool = False) -> str:
-        if refuse:
-            return REFUSAL_MESSAGE
-        headers = {"Content-Type": "application/json", **self.extra_headers}
-        if self.api_key:
-            headers["Authorization"] = f"Bearer {self.api_key}"
+    def _messages(self, question: str, context: str) -> list[dict[str, str]]:
         user = (
             f"Pergunta: {question}\n\n"
             f"Contexto numerado:\n{context}\n\n"
-            f"Se não houver base suficiente, responda exatamente:\n{REFUSAL_MESSAGE}"
+            "Responda à pergunta usando os trechos acima, em português simples, citando [n]."
         )
+        return [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user},
+        ]
+
+    def _headers(self) -> dict[str, str]:
+        headers = {"Content-Type": "application/json", **self.extra_headers}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+        return headers
+
+    @property
+    def _is_ollama(self) -> bool:
+        return ":11434" in self.base_url
+
+    def stream(self, question: str, context: str) -> Iterator[str]:
+        """Yield tokens as the model generates them."""
+        messages = self._messages(question, context)
+        num_predict, num_ctx = generation_budget(question, context)
+        if self._is_ollama:
+            # Native API honors num_ctx/num_predict (the /v1 endpoint ignores them).
+            root = self.base_url.removesuffix("/v1")
+            payload = {
+                "model": self.model,
+                "messages": messages,
+                "stream": True,
+                "options": {"temperature": 0.1, "num_ctx": num_ctx, "num_predict": num_predict},
+            }
+            with httpx.Client(timeout=self.timeout) as client:
+                with client.stream(
+                    "POST", f"{root}/api/chat", headers=self._headers(), json=payload
+                ) as resp:
+                    resp.raise_for_status()
+                    for line in resp.iter_lines():
+                        if not line:
+                            continue
+                        data = json.loads(line)
+                        token = (data.get("message") or {}).get("content") or ""
+                        if token:
+                            yield token
+                        if data.get("done"):
+                            return
+            return
         payload = {
             "model": self.model,
             "temperature": 0.1,
-            "max_tokens": 700,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user},
-            ],
+            "max_tokens": num_predict,
+            "stream": True,
+            "messages": messages,
         }
-        # The host Ollama service uses a 65k context by default, which is
-        # far too slow on CPU. Cap context only for the local Ollama endpoint.
-        if ":11434" in self.base_url:
-            payload["options"] = {"num_ctx": 8192, "num_predict": 700}
         with httpx.Client(timeout=self.timeout) as client:
-            response = client.post(
-                f"{self.base_url}/chat/completions",
-                headers=headers,
-                json=payload,
-            )
-            response.raise_for_status()
-            data = response.json()
-        return str(data["choices"][0]["message"]["content"]).strip()
+            with client.stream(
+                "POST", f"{self.base_url}/chat/completions", headers=self._headers(), json=payload
+            ) as resp:
+                resp.raise_for_status()
+                for line in resp.iter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if raw == "[DONE]":
+                        return
+                    delta = json.loads(raw)["choices"][0].get("delta", {})
+                    token = delta.get("content") or ""
+                    if token:
+                        yield token
+
+    def complete(self, question: str, context: str, *, refuse: bool = False) -> str:
+        if refuse:
+            return REFUSAL_MESSAGE
+        return "".join(self.stream(question, context)).strip()
 
 
 def _parse_context_blocks(context: str) -> list[tuple[int, str, str]]:

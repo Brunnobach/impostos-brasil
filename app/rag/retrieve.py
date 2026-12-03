@@ -6,6 +6,7 @@ from app.config import Settings, get_settings
 from app.rag.embeddings import get_embedder
 from app.rag.query import analyze_query, strip_accents, tokenize
 from app.rag.rrf import reciprocal_rank_fusion
+from app.rag.tax_context import TaxIntent, detect_intent, retrieve_tax_hits
 from app.rag.types import DocumentStore, Hit, RetrievalResult
 
 
@@ -18,6 +19,10 @@ def retrieve(
 ) -> RetrievalResult:
     cfg = settings or get_settings()
     analysis = analyze_query(question)
+    municipalities = store.tax_municipalities() if hasattr(store, "tax_municipalities") else []
+    intent = detect_intent(question, municipalities)
+    if intent.practical and hasattr(store, "search_tax_fts"):
+        return _retrieve_practical(store, question, intent, source, cfg)
     limit = cfg.retrieval_top_k
     candidate_limit = max(limit * 4, 32)
     fts_hits = store.search_fts(question, source, candidate_limit)
@@ -45,7 +50,6 @@ def retrieve(
     )
 
 
-
 _DEFINITIONAL_MARKERS = (
     "o que e",
     "o que significa",
@@ -54,7 +58,6 @@ _DEFINITIONAL_MARKERS = (
     "o que sao",
     "o que eh",
 )
-
 
 
 _ART1_PATH = re.compile(r"art\.\s*1[ºo](?=,|$|\s)", re.IGNORECASE)
@@ -158,3 +161,52 @@ def _confidence(
     else:
         base = max(top.fts_rank, top.score)
     return max(0.0, min(1.0, 0.55 * min(base, 1.0) + 0.45 * overlap))
+
+
+def _retrieve_practical(
+    store: DocumentStore,
+    question: str,
+    intent: TaxIntent,
+    source: str,
+    cfg: Settings,
+) -> RetrievalResult:
+    """Pergunta prática (empresa, regime, esfera, UF/município): tax_rates + provisions."""
+    tax_hits = retrieve_tax_hits(store, question, intent, cfg)
+    provisions: list[Hit] = []
+    if intent.reform:
+        base = retrieve_provisions_only(store, question, source, cfg)
+        provisions = base[:2]
+    hits = [*tax_hits, *provisions]
+    mode = "hybrid" if cfg.embeddings_enabled else "fts"
+    confidence = 0.8 if len(tax_hits) >= 3 else (0.5 if tax_hits else 0.0)
+    if not intent.fast_ok:
+        # pergunta ampla/analítica: a base cobre só parte do assunto; não exibe confiança alta
+        confidence = min(confidence, 0.55)
+    if len(intent.ufs) > 1:
+        covered = {
+            h.citation_path.split(" · ")[1].split("[")[1].split("]")[0]
+            for h in tax_hits
+            if h.citation_path.startswith("Estadual") and "[" in h.citation_path
+        }
+        if any(uf not in covered for uf in intent.ufs):
+            confidence = min(confidence, 0.4)
+    return RetrievalResult(
+        hits=hits,
+        mode=mode,
+        confidence=confidence,
+        analysis_out_of_scope=False,
+        fast_ok=intent.fast_ok,
+    )
+
+
+def retrieve_provisions_only(
+    store: DocumentStore, question: str, source: str, cfg: Settings
+) -> list[Hit]:
+    limit = cfg.retrieval_top_k
+    candidate_limit = max(limit * 4, 32)
+    fts_hits = store.search_fts(question, source, candidate_limit)
+    if cfg.embeddings_enabled:
+        query_vec = get_embedder(cfg).embed([question])[0]
+        vec_hits = store.search_vector(query_vec, source, candidate_limit)
+        return _fuse(fts_hits, vec_hits, k=cfg.rrf_k)[:limit]
+    return fts_hits[:limit]

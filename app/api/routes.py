@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import json
+from collections.abc import Iterator
+
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
 
 from app import __version__
 from app.config import get_settings
@@ -28,6 +32,34 @@ def query_api(
     service: QueryService = Depends(get_query_service),
 ) -> QueryResponse:
     return service.query(payload.question, payload.source)
+
+
+def _sse(event: str, data: dict) -> str:  # type: ignore[type-arg]
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.post("/api/query/stream", tags=["pesquisa"])
+def query_stream_api(
+    payload: QueryRequest,
+    service: QueryService = Depends(get_query_service),
+) -> StreamingResponse:
+    gen = service.stream(payload.question, payload.source)
+    # Run retrieval now (uses the request-scoped DB session); LLM tokens stream afterwards.
+    first = next(gen)
+
+    def events() -> Iterator[str]:
+        yield _sse(*first)
+        try:
+            for event, data in gen:
+                yield _sse(event, data)
+        except Exception:
+            yield _sse("error", {"message": "Falha ao gerar a resposta."})
+
+    return StreamingResponse(
+        events(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.get("/api/provisions/{provision_id}", response_model=ProvisionResponse, tags=["pesquisa"])

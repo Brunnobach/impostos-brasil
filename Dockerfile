@@ -16,7 +16,10 @@ COPY app ./app
 COPY ingest ./ingest
 COPY evals ./evals
 
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir . \
+    && useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
+
+USER appuser
 
 EXPOSE 8000
 

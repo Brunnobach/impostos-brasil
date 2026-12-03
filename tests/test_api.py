@@ -58,9 +58,9 @@ def test_missing_provision(client: TestClient) -> None:
     assert response.status_code == 404
 
 
-def test_openapi_docs(client: TestClient) -> None:
-    response = client.get("/docs")
-    assert response.status_code == 200
+def test_openapi_docs_disabled_in_public_app(client: TestClient) -> None:
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 404
 
 
 def test_memory_mode_does_not_open_sqlalchemy(monkeypatch: pytest.MonkeyPatch) -> None:
