@@ -31,12 +31,12 @@ jobs:
       SUPPORT_URL: ""
       INTEGRATION_DATABASE_URL: postgresql+psycopg://impostos:impostos@localhost:5432/impostos
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Checkout the PR head (or push SHA) instead of the ephemeral
-          # pull/<id>/merge ref, which is not always advertised yet.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@v5
+      # This repo uses SHA-256 object IDs. checkout@v4 treated a 64-char SHA
+      # passed as `ref` as a branch name and initialized a SHA-1 repo, so the
+      # fetch failed before any tests ran. v7 detects SHA-256 and checks out
+      # the event commit by default.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install
